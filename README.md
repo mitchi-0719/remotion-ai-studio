@@ -1,6 +1,6 @@
 # Remotion AI Studio
 
-AI コーディングエージェント（**Antigravity / Codex / Claude Code**）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
+AI コーディングエージェント（**Antigravity / Codex / Claude Code** 等）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
 ![Remotion AI Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
 
