@@ -16,21 +16,21 @@ AI コーディングエージェント（**Antigravity / Codex / Claude Code**�
 <details>
 <summary>VOICEVOX Nemo 版を再生（29.5秒・音声付き）</summary>
 
-https://github.com/user-attachments/assets/02465880-dab7-4b34-a793-49711881995c
+https://github.com/user-attachments/assets/1bfeb27e-544a-4983-92f8-5e3dfa81a858
 
 </details>
 
 <details>
 <summary>AivisSpeech 版を再生（29.5秒・音声付き）</summary>
 
-https://github.com/user-attachments/assets/4caa3fad-84ea-426f-bb41-bc253f5d9511
+https://github.com/user-attachments/assets/7024adfd-2a5c-4af7-87fd-995de544e76e
 
 </details>
 
 <details>
 <summary>ElevenLabs 版を再生（非商用デモ / elevenlabs.io）</summary>
 
-https://github.com/user-attachments/assets/e0691997-2943-44dd-875a-775b5f48991e
+https://github.com/user-attachments/assets/00b42692-6911-4851-a382-3fc984c00e60
 
 </details>
 
