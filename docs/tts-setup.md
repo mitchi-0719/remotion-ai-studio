@@ -91,7 +91,7 @@ pnpm elevenlabs:key:set
 - キーを削除したいとき: `pnpm elevenlabs:key:clear`
 - 他ツール用にクリップボードへ取り出したいとき:
   ```bash
-  security find-generic-password -a "$USER" -s "remotion-studio.elevenlabs.api-key" -w | pbcopy
+  security find-generic-password -a "$USER" -s "remotion-ai-studio.elevenlabs.api-key" -w | pbcopy
   ```
 
 #### Linux / Windows / CI 環境

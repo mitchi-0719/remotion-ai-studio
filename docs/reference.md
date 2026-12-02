@@ -1,6 +1,6 @@
 # リファレンス（環境・コマンド・ディレクトリ・LFS・ライセンス）
 
-`remotion-studio` の動作環境、全コマンド一覧、ディレクトリ構成、Git LFS 運用、サードパーティ規約の詳細リファレンスです。
+`remotion-ai-studio` の動作環境、全コマンド一覧、ディレクトリ構成、Git LFS 運用、サードパーティ規約の詳細リファレンスです。
 
 ---
 
@@ -55,7 +55,7 @@ pnpm skills:install
 ## 4. ディレクトリ構成
 
 ```text
-remotion-studio/
+remotion-ai-studio/
 ├── AGENTS.md               # AI エージェント共通ルール（GEMINI.md / CLAUDE.md から参照）
 ├── .agents/skills/         # Antigravity / Codex 共通スキル（.claude/skills からリンク）
 ├── docs/                   # ユーザー・AI 向けドキュメント

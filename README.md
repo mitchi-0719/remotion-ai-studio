@@ -1,8 +1,8 @@
-# Remotion Studio
+# Remotion AI Studio
 
 AI コーディングエージェント（**Antigravity / Codex / Claude Code**）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
-![Remotion Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
+![Remotion AI Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
 
 ## サンプル動画（`StudioIntro`・29.5秒・音声付き）
 
@@ -42,8 +42,8 @@ https://github.com/user-attachments/assets/00b42692-6911-4851-a382-3fc984c00e60
 **前提**: Node.js v22+ / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
 
 ```bash
-git clone https://github.com/mitchi-0719/remotion-studio.git
-cd remotion-studio
+git clone https://github.com/mitchi-0719/remotion-ai-studio.git
+cd remotion-ai-studio
 pnpm install
 pnpm dev
 ```

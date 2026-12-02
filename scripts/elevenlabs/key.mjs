@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 
-const KEYCHAIN_SERVICE = "remotion-studio.elevenlabs.api-key";
+const KEYCHAIN_SERVICE = "remotion-ai-studio.elevenlabs.api-key";
 const action = process.argv[2];
 
 if (action !== "set" && action !== "clear") {

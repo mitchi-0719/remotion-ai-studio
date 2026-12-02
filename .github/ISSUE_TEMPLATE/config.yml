@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security Vulnerability
-    url: https://github.com/mitchi-0719/remotion-studio/security/advisories/new
+    url: https://github.com/mitchi-0719/remotion-ai-studio/security/advisories/new
     about: セキュリティ上の脆弱性はこちらの非公開窓口からご報告ください

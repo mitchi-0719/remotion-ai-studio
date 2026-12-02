@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    if: github.repository == 'mitchi-0719/remotion-studio'
+    if: github.repository == 'mitchi-0719/remotion-ai-studio'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,7 @@ jobs:
       - run: pnpm check
 
   branch-policy:
-    if: github.repository == 'mitchi-0719/remotion-studio' && github.event_name == 'pull_request'
+    if: github.repository == 'mitchi-0719/remotion-ai-studio' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Enforce branch flow and naming rules

@@ -1,16 +1,16 @@
 {
-  "name": "remotion-studio",
+  "name": "remotion-ai-studio",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "description": "Multi-video Remotion workspace with shared components and Git LFS support",
-  "homepage": "https://github.com/mitchi-0719/remotion-studio#readme",
+  "homepage": "https://github.com/mitchi-0719/remotion-ai-studio#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mitchi-0719/remotion-studio.git"
+    "url": "git+https://github.com/mitchi-0719/remotion-ai-studio.git"
   },
   "bugs": {
-    "url": "https://github.com/mitchi-0719/remotion-studio/issues"
+    "url": "https://github.com/mitchi-0719/remotion-ai-studio/issues"
   },
   "engines": {
     "node": ">=22",

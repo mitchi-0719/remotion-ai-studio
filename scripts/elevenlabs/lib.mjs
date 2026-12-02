@@ -4,7 +4,8 @@ import { spawnSync } from "node:child_process";
 
 export const DEFAULT_ELEVENLABS_MODEL_ID = "eleven_multilingual_v2";
 export const DEFAULT_ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128";
-export const KEYCHAIN_SERVICE = "remotion-studio.elevenlabs.api-key";
+export const KEYCHAIN_SERVICE = "remotion-ai-studio.elevenlabs.api-key";
+const LEGACY_KEYCHAIN_SERVICE = "remotion-studio.elevenlabs.api-key";
 
 let cachedKeychainApiKey;
 
@@ -20,17 +21,20 @@ function readApiKeyFromMacKeychain() {
     return null;
   }
 
-  const args = ["find-generic-password", "-s", KEYCHAIN_SERVICE, "-w"];
   const account = process.env.USER;
-  if (account) {
-    args.splice(1, 0, "-a", account);
-  }
-
-  const res = spawnSync("security", args, { encoding: "utf8" });
-  if (res.status === 0) {
-    const key = res.stdout.trim();
-    cachedKeychainApiKey = key || null;
-    return cachedKeychainApiKey;
+  for (const service of [KEYCHAIN_SERVICE, LEGACY_KEYCHAIN_SERVICE]) {
+    const args = ["find-generic-password", "-s", service, "-w"];
+    if (account) {
+      args.splice(1, 0, "-a", account);
+    }
+    const res = spawnSync("security", args, { encoding: "utf8" });
+    if (res.status === 0) {
+      const key = res.stdout.trim();
+      if (key) {
+        cachedKeychainApiKey = key;
+        return cachedKeychainApiKey;
+      }
+    }
   }
 
   cachedKeychainApiKey = null;

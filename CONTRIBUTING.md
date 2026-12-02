@@ -1,12 +1,12 @@
-# Contributing to Remotion Studio
+# Contributing to Remotion AI Studio
 
-`remotion-studio` へのコントリビューションを歓迎します！バグ報告・機能提案・ドキュメント改善・共通コンポーネントの強化など、どのような形でも大歓迎です。
+`remotion-ai-studio` へのコントリビューションを歓迎します！バグ報告・機能提案・ドキュメント改善・共通コンポーネントの強化など、どのような形でも大歓迎です。
 
 ## 開発環境のセットアップ
 
 ```bash
-git clone https://github.com/mitchi-0719/remotion-studio.git
-cd remotion-studio
+git clone https://github.com/mitchi-0719/remotion-ai-studio.git
+cd remotion-ai-studio
 pnpm install
 ```
 

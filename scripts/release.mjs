@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const SEMVER_PATTERN = /^(\d+)\.(\d+)\.(\d+)$/;
-const REPO_URL = "https://github.com/mitchi-0719/remotion-studio";
+const REPO_URL = "https://github.com/mitchi-0719/remotion-ai-studio";
 
 export function bumpVersion(current, bump) {
   const match = SEMVER_PATTERN.exec(String(current).trim());

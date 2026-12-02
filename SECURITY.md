@@ -4,7 +4,7 @@
 
 本リポジトリにおけるセキュリティ上の問題（スクリプトのパストラバーサル、コマンドインジェクション、認証情報の意図しない露出など）を発見された場合は、公開の Issue ではなく **GitHub Security Advisories（Private vulnerability reporting）** から非公開でご報告ください。
 
-- 報告先: [Security Advisories](https://github.com/mitchi-0719/remotion-studio/security/advisories/new)
+- 報告先: [Security Advisories](https://github.com/mitchi-0719/remotion-ai-studio/security/advisories/new)
 
 ## API キー・認証情報の取り扱い
 
