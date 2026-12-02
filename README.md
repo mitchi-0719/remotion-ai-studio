@@ -56,6 +56,16 @@ pnpm new:video my-product
 
 AI エージェント向け外部公式スキル（`remotion-dev/skills` 等）を導入する場合は `pnpm skills:install` を実行してください。
 
+## 音声合成（TTS）を使う場合
+
+ナレーション音声を付ける場合は、用途に合わせて **VOICEVOX / VOICEVOX Nemo**・**AivisSpeech**・**ElevenLabs** のいずれか（または複数）を用意します。
+
+- **VOICEVOX / Nemo**（ローカル無料・テンポ重視）: アプリを起動して `pnpm tts:voicevox`
+- **AivisSpeech**（ローカル無料・自然な抑揚）: アプリを起動して `pnpm tts:aivis`
+- **ElevenLabs**（クラウド API・多言語・SFX 生成）: API キーを設定して `pnpm tts:elevenlabs`
+
+👉 詳しいインストール手順・API キー設定・聞き比べ方法は **[音声合成（TTS）セットアップガイド](./docs/tts-setup.md)** を参照してください。
+
 ## ドキュメント
 
 | ドキュメント                                             | 内容                                                               |
