@@ -1,0 +1,7 @@
+# Git LFS tracking for large rendered videos in out/
+out/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+out/**/*.mov filter=lfs diff=lfs merge=lfs -text
+out/**/*.webm filter=lfs diff=lfs merge=lfs -text
+out/**/*.mkv filter=lfs diff=lfs merge=lfs -text
+out/**/*.m4v filter=lfs diff=lfs merge=lfs -text
+out/**/*.avi filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Remotion build & cache
+build/
+.remotion/
+
+# Temporary renders (keep final renders in out/<slug>/ tracked by Git LFS)
+out/tmp/
+out/**/tmp/
+*.tmp.mp4
+**/tmp/**
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# External AI skills installed via `pnpm skills:install` (not redistributed in this template)
+.agents/skills/*
+!.agents/skills/narration-tts/
+!.agents/skills/promo-video-craft/
+!.agents/skills/record-demo-video/
+skills-lock.json

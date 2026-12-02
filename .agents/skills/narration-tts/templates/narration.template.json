@@ -1,0 +1,53 @@
+{
+  "slug": "my-video",
+  "outSubdir": "narration",
+  "engines": {
+    "voicevox": {
+      "speakerId": 10005,
+      "defaults": {
+        "speedScale": 1.03,
+        "intonationScale": 1.2,
+        "pauseLengthScale": 1.12
+      }
+    },
+    "aivis": {
+      "speakerId": 1937616896,
+      "defaults": {
+        "speedScale": 1.03,
+        "intonationScale": 1.05,
+        "tempoDynamicsScale": 1.0,
+        "pauseLengthScale": 1.1
+      }
+    },
+    "elevenlabs": {
+      "voiceId": "REPLACE_WITH_ELEVENLABS_VOICE_ID",
+      "modelId": "eleven_v3",
+      "languageCode": "ja",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 1.0,
+        "use_speaker_boost": true
+      }
+    }
+  },
+  "defaults": {
+    "speedScale": 1.03,
+    "pauseLengthScale": 1.12,
+    "prePhonemeLength": 0.06,
+    "postPhonemeLength": 0.16
+  },
+  "lines": [
+    {
+      "name": "01-hook",
+      "text": "動画の冒頭で伝えるキャッチコピーです。"
+    },
+    {
+      "name": "02-outro",
+      "text": "締めのメッセージ。サービス名。",
+      "speedScale": 0.98
+    }
+  ]
+}

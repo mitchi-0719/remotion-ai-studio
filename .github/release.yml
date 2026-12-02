@@ -1,0 +1,25 @@
+changelog:
+  exclude:
+    authors:
+      - dependabot
+      - renovate
+  categories:
+    - title: 新機能 (Features)
+      labels:
+        - enhancement
+        - feat
+    - title: バグ修正 (Bug Fixes)
+      labels:
+        - bug
+        - fix
+    - title: ドキュメント・スキル (Docs & Skills)
+      labels:
+        - documentation
+        - docs
+    - title: メンテナンス (Maintenance)
+      labels:
+        - chore
+        - dependencies
+    - title: その他の変更 (Other Changes)
+      labels:
+        - "*"

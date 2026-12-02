@@ -1,0 +1,43 @@
+name: Bug Report
+description: バグや動作不良を報告する
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 現象・概要
+      description: 何が起きたか、期待していた動作は何かを教えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 再現手順
+      description: 実行したコマンドや操作手順を記載してください。
+      placeholder: |
+        1. `pnpm ...` を実行
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 実行環境（OS / Node.js / pnpm）
+      placeholder: "macOS 15 / Node v22.x / pnpm 10.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: tts
+    attributes:
+      label: 関連する TTS エンジン（該当する場合）
+      options:
+        - 該当なし
+        - VOICEVOX / VOICEVOX Nemo
+        - AivisSpeech
+        - ElevenLabs
+  - type: textarea
+    id: logs
+    attributes:
+      label: エラーログ・出力
+      render: shell

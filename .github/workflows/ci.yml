@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  verify:
+    if: github.repository == 'mitchi-0719/remotion-studio'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  branch-policy:
+    if: github.repository == 'mitchi-0719/remotion-studio' && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce branch flow and naming rules
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$BASE_REF" = "main" ] && [ "$HEAD_REF" != "develop" ]; then
+            echo "::error::main への PR は develop ブランチからのみ許可されています (現在: $HEAD_REF)"
+            exit 1
+          fi
+          if [ "$BASE_REF" = "develop" ] && ! echo "$HEAD_REF" | grep -Eq '^[a-z0-9-]+/.+'; then
+            echo "::error::develop への PR は <prefix>/<作業内容 or issue番号> 形式の作業ブランチから作成してください (現在: $HEAD_REF)"
+            exit 1
+          fi

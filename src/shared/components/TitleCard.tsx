@@ -1,0 +1,99 @@
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { useSpringPop } from "../hooks/useMotion";
+import { THEME } from "../theme";
+
+interface TitleCardProps {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  accentColor?: string;
+  textColor?: string;
+  mutedTextColor?: string;
+  badgeBackgroundColor?: string;
+  align?: "center" | "left";
+}
+
+export const TitleCard: React.FC<TitleCardProps> = ({
+  badge,
+  title,
+  subtitle,
+  accentColor = THEME.colors.accent,
+  textColor = THEME.colors.text,
+  mutedTextColor = THEME.colors.textMuted,
+  badgeBackgroundColor,
+  align = "center",
+}) => {
+  // 0フレーム目が完全透明にならないよう、バッジとタイトルは先行立ち上げにする
+  const badgeMotion = useSpringPop({ delay: -8, offsetY: 16 });
+  const titleMotion = useSpringPop({ delay: -6, offsetY: 28 });
+  const subMotion = useSpringPop({ delay: 6, offsetY: 20 });
+
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: "center",
+        alignItems: align === "center" ? "center" : "flex-start",
+        padding: "0 96px",
+        textAlign: align,
+        fontFamily: THEME.fonts.sans,
+      }}
+    >
+      {badge && (
+        <div
+          style={{
+            opacity: badgeMotion.opacity,
+            transform: `translateY(${badgeMotion.translateY}px)`,
+            display: "inline-flex",
+            alignItems: "center",
+            padding: "10px 24px",
+            borderRadius: THEME.radius.pill,
+            border: `1px solid ${accentColor}`,
+            backgroundColor: badgeBackgroundColor ?? `${accentColor}1f`,
+            color: accentColor,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            marginBottom: 28,
+          }}
+        >
+          {badge}
+        </div>
+      )}
+
+      <h1
+        style={{
+          margin: 0,
+          opacity: titleMotion.opacity,
+          transform: `translateY(${titleMotion.translateY}px) scale(${titleMotion.scale})`,
+          fontSize: 82,
+          fontWeight: 800,
+          lineHeight: 1.2,
+          color: textColor,
+          maxWidth: 1400,
+          whiteSpace: "pre-line",
+        }}
+      >
+        {title}
+      </h1>
+
+      {subtitle && (
+        <p
+          style={{
+            margin: "28px 0 0",
+            opacity: subMotion.opacity,
+            transform: `translateY(${subMotion.translateY}px)`,
+            fontSize: 34,
+            fontWeight: 500,
+            lineHeight: 1.5,
+            color: mutedTextColor,
+            maxWidth: 1100,
+            whiteSpace: "pre-line",
+          }}
+        >
+          {subtitle}
+        </p>
+      )}
+    </AbsoluteFill>
+  );
+};

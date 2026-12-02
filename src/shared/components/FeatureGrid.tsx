@@ -1,0 +1,152 @@
+import type React from "react";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { THEME } from "../theme";
+
+export interface FeatureGridItem {
+  badge?: string;
+  title: string;
+  description: string;
+  footer?: string;
+  accentColor?: string;
+}
+
+export interface FeatureGridProps {
+  items: FeatureGridItem[];
+  columns?: 2 | 3 | 4;
+  activeIndex?: number | "all";
+  surfaceColor?: string;
+  textColor?: string;
+  mutedTextColor?: string;
+  brandColor?: string;
+  borderColor?: string;
+  staggerFrames?: number;
+  startFrame?: number;
+  fontFamily?: string;
+  style?: React.CSSProperties;
+}
+
+/**
+ * 2〜4 カラムの機能紹介・比較カードグリッド（時間差ポップイン＆フォーカス強調対応）
+ */
+export const FeatureGrid: React.FC<FeatureGridProps> = ({
+  items,
+  columns = 3,
+  activeIndex,
+  surfaceColor = "#ffffff",
+  textColor = "#0f172a",
+  mutedTextColor = "#475569",
+  brandColor = "#2563eb",
+  borderColor = "#dbe4f0",
+  staggerFrames = 8,
+  startFrame = 0,
+  fontFamily = THEME.fonts.sans,
+  style,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+        gap: 28,
+        width: "100%",
+        fontFamily,
+        ...style,
+      }}
+    >
+      {items.map((item, i) => {
+        const p = spring({
+          frame: frame - (startFrame + i * staggerFrames),
+          fps,
+          config: { damping: 16, stiffness: 150 },
+        });
+        const opacity = interpolate(p, [0, 0.5], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        const translateY = interpolate(p, [0, 1], [24, 0]);
+        const isHighlighted = activeIndex === "all" || activeIndex === i;
+        const cardAccent = item.accentColor ?? brandColor;
+
+        return (
+          <div
+            key={`${item.title}-${i}`}
+            style={{
+              opacity,
+              transform: `translateY(${translateY}px) scale(${isHighlighted ? 1.02 : 0.99})`,
+              backgroundColor: surfaceColor,
+              borderRadius: 24,
+              padding: 34,
+              border: isHighlighted
+                ? `3px solid ${cardAccent}`
+                : `1.5px solid ${borderColor}`,
+              boxShadow: isHighlighted
+                ? `0 24px 48px -12px ${cardAccent}33`
+                : "0 12px 28px -12px rgba(15, 23, 42, 0.08)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
+            }}
+          >
+            {item.badge && (
+              <div
+                style={{
+                  alignSelf: "flex-start",
+                  padding: "6px 14px",
+                  borderRadius: 9999,
+                  backgroundColor: `${cardAccent}18`,
+                  color: cardAccent,
+                  fontSize: 18,
+                  fontWeight: 800,
+                  fontFamily: THEME.fonts.mono,
+                }}
+              >
+                {item.badge}
+              </div>
+            )}
+            <div
+              style={{
+                fontSize: 32,
+                fontWeight: 900,
+                color: textColor,
+                lineHeight: 1.25,
+              }}
+            >
+              {item.title}
+            </div>
+            <div
+              style={{
+                fontSize: 22,
+                lineHeight: 1.55,
+                color: mutedTextColor,
+                whiteSpace: "pre-line",
+                flex: 1,
+              }}
+            >
+              {item.description}
+            </div>
+            {item.footer && (
+              <div
+                style={{
+                  padding: "10px 14px",
+                  borderRadius: 12,
+                  backgroundColor: isHighlighted
+                    ? `${cardAccent}14`
+                    : "#f1f5f9",
+                  color: isHighlighted ? cardAccent : textColor,
+                  fontFamily: THEME.fonts.mono,
+                  fontSize: 18,
+                  fontWeight: 700,
+                }}
+              >
+                {item.footer}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};

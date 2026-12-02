@@ -1,0 +1,7 @@
+node_modules/
+build/
+out/
+.remotion/
+pnpm-lock.yaml
+.agents/
+skills-lock.json

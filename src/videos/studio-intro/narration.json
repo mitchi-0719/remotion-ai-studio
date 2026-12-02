@@ -1,0 +1,86 @@
+{
+  "slug": "studio-intro",
+  "outSubdir": "narration",
+  "accentOverrides": [
+    { "phrase": "リモーションスタジオ", "splitAt": 5, "accents": [2, 2] },
+    { "phrase": "リモーション", "accent": 2 },
+    { "phrase": "スタジオ", "accent": 2 }
+  ],
+  "engines": {
+    "voicevox": {
+      "speakerId": 10005,
+      "defaults": {
+        "speedScale": 1.04,
+        "intonationScale": 1.18,
+        "pauseLengthScale": 1.08
+      }
+    },
+    "aivis": {
+      "speakerId": 1937616896,
+      "defaults": {
+        "speedScale": 1.04,
+        "intonationScale": 1.05,
+        "tempoDynamicsScale": 0.98,
+        "pauseLengthScale": 1.06
+      }
+    },
+    "elevenlabs": {
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "modelId": "eleven_v3",
+      "languageCode": "ja",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      }
+    }
+  },
+  "defaults": {
+    "speedScale": 1.04,
+    "pauseLengthScale": 1.08,
+    "prePhonemeLength": 0.05,
+    "postPhonemeLength": 0.14
+  },
+  "lines": [
+    {
+      "name": "01-hero",
+      "text": "エーアイと作る、プロダクト紹介動画。コードで土台を組み、プレビュー画面で直感的に仕上げます。",
+      "engines": {
+        "elevenlabs": {
+          "text": "AIと作る、プロダクト紹介動画。コードで土台を組み、プレビュー画面で直感的に仕上げます。"
+        }
+      }
+    },
+    {
+      "name": "02-studio",
+      "text": "テロップや配色、ズームの焦点も、すべて画面から直感的に微調整できます。",
+      "engines": {
+        "voicevox": {
+          "kanaReplacements": [
+            { "from": "ホロチョ'オセエ", "to": "ビチョ'オセエ" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03a-tts-voicevox",
+      "text": "ボイスボックス。"
+    },
+    {
+      "name": "03b-tts-aivis",
+      "text": "アイビススピーチ。"
+    },
+    {
+      "name": "03c-tts-elevenlabs",
+      "text": "イレブンラブス。"
+    },
+    {
+      "name": "03d-tts-summary",
+      "text": "三つの音声エンジンを、そのまま比較書き出し。"
+    },
+    {
+      "name": "04-outro",
+      "text": "リモーションスタジオ。"
+    }
+  ]
+}
