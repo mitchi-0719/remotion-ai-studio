@@ -39,6 +39,8 @@ https://github.com/user-attachments/assets/00b42692-6911-4851-a382-3fc984c00e60
 
 ## クイックスタート
 
+GitHub で自分の動画制作リポジトリを作る場合は、配布用テンプレートの作り方と、作成後に更新を取り込む手順を参照してください。[GitHub テンプレートの運用](./docs/github-template.md)
+
 **前提**: Node.js v22+ / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
 
 ```bash
