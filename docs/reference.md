@@ -93,7 +93,7 @@ remotion-ai-studio/
 ## 5. GitHub + Git LFS での動画管理について
 
 このリポジトリは `git lfs install --local` および `.gitattributes` により、**`out/` 配下の大容量レンダリング動画（`.mp4`, `.mov`, `.webm`, `.mkv`, `.m4v`, `.avi`）のみ** を Git LFS 管理対象としています。  
-共通の BGM・SE やテンプレート用の軽量な音声・プレビュー GIF は通常の Git 管理としているため、GitHub の「Use this template」で複製した直後でも LFS 帯域を消費せずそのまま動作します。
+共通の BGM・SE やテンプレート用の軽量な音声・プレビュー GIF は通常の Git 管理としています。[配布用テンプレート](./github-template.md) は `out/` を除外するため、複製直後のサンプル再生に Git LFS は不要です。
 
 ### 運用のポイント（GitHub LFS の容量制限対策）
 
