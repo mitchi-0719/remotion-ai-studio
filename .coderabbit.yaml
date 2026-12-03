@@ -1,0 +1,5 @@
+inheritance: true
+language: ja-JP
+tone_instructions: "レビューコメント、変更の要約、チャットの返答は、簡潔な日本語で書いてください。"
+reviews:
+  profile: quiet
