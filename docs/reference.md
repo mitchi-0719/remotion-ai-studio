@@ -1,6 +1,6 @@
-# リファレンス（環境・コマンド・ディレクトリ・LFS・ライセンス）
+# 動作環境・コマンド
 
-`remotion-ai-studio` の動作環境、全コマンド一覧、ディレクトリ構成、Git LFS 運用、サードパーティ規約の詳細リファレンスです。
+`remotion-ai-studio` の動作環境とコマンド一覧、ディレクトリ構成、Git LFS の使い方をまとめています。
 
 ---
 
@@ -90,6 +90,7 @@ remotion-ai-studio/
 │   ├── tts-setup.md          # 音声合成の設定と使い方
 │   ├── shared-components.md  # 部品・Props・試聴サンプルの説明
 │   ├── github-template.md    # テンプレートの作成・更新方法
+│   ├── license.md            # ライセンスと利用上の注意
 │   └── reference.md          # 本ファイル
 ├── site/                     # Astro の利用者向けドキュメントサイト
 │   ├── astro.config.mjs      # ローカルと GitHub Pages のパス・出力設定
@@ -153,15 +154,6 @@ remotion-ai-studio/
 - **試作動画はコミットしない**: テスト書き出しは `out/<video-slug>/tmp/` に出力することで `.gitignore` により除外されます。
 - **容量が増えてきた場合**: ソースコードと軽量な素材のみをリポジトリに残し、完成した `.mp4` は **GitHub Releases** の添付ファイルとして公開・保管する運用に切り替えるのもおすすめです（Releases は 1 ファイル最大 2 GB まで置けて LFS 枠を消費しません）。
 
----
-
 ## ライセンス & サードパーティ規約
 
-- **本リポジトリのコード・自作スキル**: [MIT License](../LICENSE)
-- **Remotion（`@remotion/*`）**: [Remotion License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) に従います（個人および 3 名以下の組織は商用利用を含め無料、4 名以上の営利企業は Remotion Company License が必要です）。
-- **外部 AI スキル**:
-  - `remotion-dev/skills`（`remotion-best-practices`）は明示的な OSS ライセンスファイルが未設定のため本テンプレートでは再配布せず、`pnpm skills:install` で各自取得する構成としています。
-  - `elevenlabs/skills` は MIT ライセンスで公開されています（同様に `pnpm skills:install` で取得可能です）。
-- **音声合成エンジン / サービス**:
-  - VOICEVOX / VOICEVOX Nemo・AivisSpeech・ElevenLabs で生成した音声・効果音の商用利用・クレジット表記は、各エンジン・話者モデル・プランの利用規約に従ってください（ElevenLabs の Free プラン生成物は非商用限定です）。
-  - 同梱サンプルの音源はすべてAIで生成しています。BGM・SE はAIが作成した合成プログラムによるオリジナル音源（MIT）です。サンプルナレーション音声は **VOICEVOX Nemo（女声1）**・**AivisSpeech** で生成したものを同梱しています（ElevenLabs 音声は各自の API キー・プラン規約に従って生成してください）。
+[ライセンスと利用上の注意](./license.md) を参照してください。

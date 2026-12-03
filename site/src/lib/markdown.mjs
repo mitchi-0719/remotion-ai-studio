@@ -17,7 +17,12 @@ export const pages = [
   {
     source: "docs/reference.md",
     file: "reference/",
-    label: "リファレンス",
+    label: "環境・コマンド",
+  },
+  {
+    source: "docs/license.md",
+    file: "license/",
+    label: "ライセンスと利用上の注意",
   },
   {
     source: "docs/github-template.md",

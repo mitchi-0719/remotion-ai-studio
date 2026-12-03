@@ -118,7 +118,7 @@ export const StudioIntroCompositions = () => (
         bgmVolume: 0.12,
         sfxVolume: 0.38,
         narrationVolume: 0.95,
-        narrationEngine: "voicevox",
+        narrationEngine: "aivis",
         backgroundColor: "#f8fafc",
         surfaceColor: "#ffffff",
         textColor: "#0f172a",
