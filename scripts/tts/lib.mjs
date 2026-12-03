@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import {
+  buildElevenLabsEnv,
   DEFAULT_ELEVENLABS_OUTPUT_FORMAT,
   getDefaultElevenLabsModelId,
   getDefaultElevenLabsVoiceId,
@@ -134,6 +135,7 @@ export async function detectEngineUrl({
   preferredUrl,
   configEngineUrl,
   legacyEngineUrl,
+  allowUnavailable = false,
 } = {}) {
   const normalized = normalizeEngine(engine);
   const preset = ENGINE_PRESETS[normalized];
@@ -156,6 +158,8 @@ export async function detectEngineUrl({
       // Try next candidate
     }
   }
+
+  if (allowUnavailable) return null;
 
   throw new Error(
     `${preset.label} エンジンに接続できませんでした。アプリが起動しているか確認してください。確認先: ${candidates.join(", ")}`,
@@ -596,6 +600,97 @@ export async function inspectNarrationSuite(
   return { engine: normalized, engineUrl, results };
 }
 
+function prepareGeneration(config, only) {
+  const { slug, outSubdir = "narration", lines = [] } = config;
+  if (!slug || !/^[a-z]+(?:-[a-z]+)*$/.test(slug)) {
+    throw new Error(
+      `config.slug は英小文字とハイフンのみで指定してください (${slug ?? ""})。`,
+    );
+  }
+  validateSafeSubpath(outSubdir, "config.outSubdir");
+  if (!Array.isArray(lines) || lines.length === 0) {
+    throw new Error("config.lines に1件以上のセリフを指定してください。");
+  }
+
+  const targetLines = filterLines(lines, only);
+  for (const { name } of targetLines) validateSafeSubpath(name, "line.name");
+  return { slug, outSubdir, targetLines };
+}
+
+function resolveElevenLabsVoiceId(config, line, cliSpeakerId) {
+  const engineLine = line.engines?.elevenlabs;
+  const engineTop = config.engines?.elevenlabs;
+  return (
+    cliSpeakerId ??
+    engineLine?.voiceId ??
+    engineLine?.speakerId ??
+    engineTop?.voiceId ??
+    engineTop?.speakerId ??
+    getDefaultElevenLabsVoiceId()
+  );
+}
+
+export async function generateConfiguredNarration(
+  config,
+  { only, outDir, onResult = () => {} } = {},
+  {
+    detect = detectEngineUrl,
+    generate = generateNarrationSuite,
+    hasElevenLabsKey = () =>
+      Boolean(buildElevenLabsEnv().ELEVENLABS_API_KEY?.trim()),
+  } = {},
+) {
+  const { targetLines } = prepareGeneration(config, only);
+  const results = [];
+  for (const engine of Object.keys(ENGINE_PRESETS)) {
+    const result = { engine, status: "skipped" };
+    try {
+      let skipReason;
+      let preferredUrl;
+      if (engine === "elevenlabs") {
+        const missing = targetLines.filter(
+          (line) => !resolveElevenLabsVoiceId(config, line)?.trim(),
+        );
+        if (!hasElevenLabsKey())
+          skipReason = "API キーが未設定（環境変数または macOS キーチェーン）";
+        else if (missing.length)
+          skipReason = `voiceId が未設定の行: ${missing.map((line) => line.name).join(", ")}`;
+      } else {
+        const configEngineUrl = config.engines?.[engine]?.engineUrl;
+        const legacyEngineUrl =
+          engine === "voicevox" ? config.engineUrl : undefined;
+        preferredUrl = await detect({
+          engine,
+          configEngineUrl,
+          legacyEngineUrl,
+          allowUnavailable: !(configEngineUrl || legacyEngineUrl),
+        });
+        if (!preferredUrl)
+          skipReason = "既定の接続先でエンジンが起動していません";
+      }
+      if (skipReason) {
+        result.reason = skipReason;
+      } else {
+        const summary = await generate(config, {
+          engine,
+          preferredUrl,
+          only,
+          outDir: outDir ? path.join(outDir, engine) : undefined,
+        });
+        result.status = "generated";
+        result.count = summary.results.length;
+        result.outDir = path.dirname(summary.results[0].outputPath);
+      }
+    } catch (error) {
+      result.status = "failed";
+      result.reason = error.message;
+    }
+    results.push(result);
+    onResult(result);
+  }
+  return results;
+}
+
 /**
  * 台本定義から public/<slug>/<outSubdir>/ 配下へナレーション音声を一括生成する
  */
@@ -610,24 +705,12 @@ export async function generateNarrationSuite(
   } = {},
 ) {
   const normalized = normalizeEngine(engine);
-  const { slug, outSubdir = "narration", lines = [] } = config;
-
-  if (!slug || !/^[a-z]+(?:-[a-z]+)*$/.test(slug)) {
-    throw new Error(
-      `config.slug は英小文字とハイフンのみで指定してください (${slug ?? ""})。`,
-    );
-  }
-  validateSafeSubpath(outSubdir, "config.outSubdir");
-  if (!Array.isArray(lines) || lines.length === 0) {
-    throw new Error("config.lines に1件以上のセリフを指定してください。");
-  }
+  const { slug, outSubdir, targetLines } = prepareGeneration(config, only);
 
   const outDir = customOutDir
     ? path.resolve(customOutDir)
     : path.resolve("public", slug, outSubdir, normalized);
   fs.mkdirSync(outDir, { recursive: true });
-
-  const targetLines = filterLines(lines, only);
 
   if (normalized === "elevenlabs") {
     const engineTop = config.engines?.elevenlabs ?? {};
@@ -638,13 +721,7 @@ export async function generateNarrationSuite(
       const fileName = safeName.endsWith(".mp3") ? safeName : `${safeName}.mp3`;
       const outputPath = path.join(outDir, fileName);
 
-      const voiceId =
-        cliSpeakerId ??
-        engineLine.voiceId ??
-        engineLine.speakerId ??
-        engineTop.voiceId ??
-        engineTop.speakerId ??
-        getDefaultElevenLabsVoiceId();
+      const voiceId = resolveElevenLabsVoiceId(config, line, cliSpeakerId);
 
       const modelId =
         engineLine.modelId ??

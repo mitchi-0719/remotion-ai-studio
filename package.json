@@ -27,6 +27,7 @@
     "compositions": "remotion compositions",
     "new:video": "node scripts/new-video.mjs",
     "record:demo": "node scripts/demo-recorder/cli.mjs",
+    "tts": "node scripts/tts/cli.mjs --all",
     "tts:voicevox": "node scripts/tts/cli.mjs --engine voicevox",
     "tts:aivis": "node scripts/tts/cli.mjs --engine aivis",
     "tts:elevenlabs": "node scripts/tts/cli.mjs --engine elevenlabs",
