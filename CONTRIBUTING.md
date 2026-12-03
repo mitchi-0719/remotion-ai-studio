@@ -8,13 +8,15 @@
 
 ## 共通コンポーネントの提案
 
-[共通コンポーネント](https://mitchi-0719.github.io/remotion-ai-studio/shared-components/) で既存の部品を確認できます。新しい部品や改善案は [Feature Request](https://github.com/mitchi-0719/remotion-ai-studio/issues/new?template=feature_request.yml) から送ってください。使いたい場面と、欲しい見た目・動きを書いてもらえると検討しやすくなります。
+[共通コンポーネント](https://mitchi-0719.github.io/remotion-ai-studio/shared-components/) で既存の部品を確認できます。新しい部品や改善案は [機能提案](https://github.com/mitchi-0719/remotion-ai-studio/issues/new?template=feature_request.yml) から送ってください。使いたい場面と、欲しい見た目・動きを書いてもらえると検討しやすくなります。
 
 部品を追加する PR には、Studio の個別プレビュー、`docs/shared-components.md` の説明、`site/src/data/gallery.json` の見本を追加してください。
 
+実装ファイルの JSDoc には、コンポーネントの用途と Props の単位・制約を短く書きます。使用例や比較は `docs/shared-components.md` に置き、GitHub と Astro で共用します。
+
 <!-- site:internal -->
 
-Pages のレイアウトと表示コンポーネントは `site/src/` にあります。既存部品の説明は Markdown を編集するとリファレンスとギャラリーの両方に反映されます。ギャラリーのローカル確認と公開手順は [共通コンポーネント](./shared-components.md#公開ギャラリーの更新) にあります。
+Pages のレイアウトと表示コンポーネントは `site/src/` にあります。既存部品の説明は Markdown を編集するとリファレンスとギャラリーの両方に反映されます。ギャラリーのローカル確認と公開手順は [共通コンポーネント](./docs/shared-components.md#公開ギャラリーの更新) にあります。
 
 <!-- site:end -->
 

@@ -9,8 +9,11 @@ import type React from "react";
 import { THEME } from "../theme";
 
 interface BrowserFrameProps {
+  /** アドレスバーに表示する文字列。ページの読み込みは行いません。 */
   url?: string;
+  /** X 軸を中心にした傾き。単位は度。 */
   tiltX?: number;
+  /** Y 軸を中心にした傾き。単位は度。 */
   tiltY?: number;
   scale?: number;
   opacity?: number;
@@ -22,9 +25,7 @@ interface BrowserFrameProps {
   style?: React.CSSProperties;
 }
 
-/**
- * macOS 風ウィンドウヘッダーと 3D チルトに対応した汎用ブラウザ枠
- */
+/** 操作デモやモック画面を、URL バー付きのブラウザ枠に収めます。 */
 export const BrowserFrame: React.FC<BrowserFrameProps> = ({
   url = "https://app.example.com",
   tiltX = 0,

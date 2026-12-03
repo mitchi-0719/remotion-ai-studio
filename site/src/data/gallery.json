@@ -114,11 +114,6 @@
         "name": "NarrationCue",
         "audio": [
           {
-            "path": "studio-intro/narration/voicevox/01-hero.mp3",
-            "label": "VOICEVOX Nemo（女声1）",
-            "engine": "voicevox"
-          },
-          {
             "label": "AivisSpeech",
             "path": "studio-intro/narration/aivis/01-hero.mp3",
             "engine": "aivis"

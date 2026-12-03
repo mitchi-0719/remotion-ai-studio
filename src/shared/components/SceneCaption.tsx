@@ -22,12 +22,11 @@ export interface SceneCaptionProps {
   textColor: string;
   borderColor?: string;
   fontFamily?: string;
+  /** テロップの登場を始めるフレーム。現在のシーンまたはコンポジションが基準です。 */
   delay?: number;
 }
 
-/**
- * ステップバッジ付き下部テロップカード（共通コンポーネント）
- */
+/** ステップ名と操作の説明を、画面下部のカードにまとめて表示します。 */
 export const SceneCaption: React.FC<SceneCaptionProps> = ({
   stepLabel,
   caption,

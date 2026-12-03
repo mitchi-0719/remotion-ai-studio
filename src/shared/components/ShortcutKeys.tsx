@@ -8,11 +8,13 @@ import { THEME } from "../theme";
 import { panel } from "./presentationPanel";
 import type { ReactElement } from "react";
 
+/** ショートカットキーを指定順にキーキャップとして並べ、操作名を添えます。 */
 export function ShortcutKeys({
   keys,
   label,
   accentColor,
 }: {
+  /** 画面上で左から右に表示するキー名の配列。 */
   keys: string[];
   label: string;
   accentColor: string;

@@ -21,21 +21,22 @@ export interface FeatureGridItem {
 export interface FeatureGridProps {
   items: FeatureGridItem[];
   columns?: 2 | 3 | 4;
+  /** 強調するカードの0始まりの番号。all で全件を強調し、省略時は通常表示です。 */
   activeIndex?: number | "all";
   surfaceColor?: string;
   textColor?: string;
   mutedTextColor?: string;
   brandColor?: string;
   borderColor?: string;
+  /** カードの登場をずらす間隔。単位はフレーム。 */
   staggerFrames?: number;
+  /** 先頭カードが登場を始めるフレーム。 */
   startFrame?: number;
   fontFamily?: string;
   style?: React.CSSProperties;
 }
 
-/**
- * 2〜4 カラムの機能紹介・比較カードグリッド（時間差ポップイン＆フォーカス強調対応）
- */
+/** 機能や比較項目を2〜4列のカードで表示し、登場時の時間差と強調を設定できます。 */
 export const FeatureGrid: React.FC<FeatureGridProps> = ({
   items,
   columns = 3,

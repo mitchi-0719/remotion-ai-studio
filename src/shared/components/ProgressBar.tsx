@@ -14,13 +14,13 @@ export interface ProgressBarProps {
   height?: number;
   color?: string;
   trackColor?: string;
+  /** 左右と指定した端からの余白。単位はピクセルで、0 のときは画面端まで伸びます。 */
   margin?: number;
+  /** 角丸の半径（ピクセル）。margin が正のときだけ適用されます。 */
   borderRadius?: number;
 }
 
-/**
- * 動画全体またはシーン内の進捗を表示するプログレスバー（width % 直接補間で角丸崩れを防止）
- */
+/** 動画やシーンの進捗を、画面の上端または下端の横棒で示します。 */
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   progress,
   position = "top",

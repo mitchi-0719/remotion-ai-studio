@@ -8,6 +8,7 @@ import { THEME } from "../theme";
 import { panel } from "./presentationPanel";
 import type { ReactElement } from "react";
 
+/** 補足・注意・完了の種類に応じて、ラベルと配色が変わる説明カードです。 */
 export function CalloutCard({
   title,
   body,
@@ -15,6 +16,7 @@ export function CalloutCard({
 }: {
   title: string;
   body: string;
+  /** info は補足、warning は注意、success は完了のラベルと配色を使います。 */
   tone: "info" | "warning" | "success";
 }): ReactElement {
   const tones = {

@@ -8,12 +8,15 @@ import { AbsoluteFill } from "remotion";
 import { THEME } from "../theme";
 
 interface BackgroundProps {
+  /** グラデーションの外側の色。 */
   from?: string;
+  /** グラデーションの中心（左上寄り）の色。 */
   to?: string;
   showGrid?: boolean;
   children?: React.ReactNode;
 }
 
+/** 画面全体に放射状のグラデーションを敷き、任意の点グリッドと子要素を重ねます。 */
 export const Background: React.FC<BackgroundProps> = ({
   from = THEME.colors.bgDark,
   to = THEME.colors.bgSurface,

@@ -15,15 +15,14 @@ export interface BadgePillProps {
   backgroundColor?: string;
   borderColor?: string;
   showDot?: boolean;
+  /** 登場を遅らせるフレーム数。0 以下では最初から表示します。 */
   delay?: number;
   fontSize?: number;
   fontFamily?: string;
   style?: React.CSSProperties;
 }
 
-/**
- * ステータス・ステップ・カテゴリ表示用の汎用ピルバッジ
- */
+/** カテゴリや状態を示す、角丸のラベルを表示します。 */
 export const BadgePill: React.FC<BadgePillProps> = ({
   label,
   color = "#2563eb",

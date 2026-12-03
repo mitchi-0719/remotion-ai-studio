@@ -7,12 +7,14 @@ import { preview } from "./previewSupport";
 import { panel } from "./presentationPanel";
 import type { ReactElement } from "react";
 
+/** 改行を保った引用文と出典を、アクセント線付きのカードに表示します。 */
 export function QuoteCard({
   quote,
   attribution,
   accentColor,
 }: {
   quote: string;
+  /** 引用の下に表示する出典や発言者名。 */
   attribution: string;
   accentColor: string;
 }): ReactElement {
