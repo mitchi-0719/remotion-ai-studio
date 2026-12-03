@@ -64,6 +64,8 @@ pnpm install
 2. 作業ブランチを PR で `develop` に取り込み、`develop` から `main` へマージする。
 3. Actions の **Publish documentation and release** の成功を確認する。品質チェックと Pages の公開後に、バージョンタグの作成、テンプレートの配布、GitHub Release の作成が順に進む。`v0.*` はプレリリースとして公開する。
 
-初回は開発元の **Settings → Pages → Source** を **GitHub Actions** に設定する。失敗した場合は Actions の失敗箇所を直し、同じ実行を再実行する。既存のタグがあれば、そのコミットから配布を再開する。
+初回は開発元の **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定する。`main` 向け PR の `branch-policy` が公開元を確認する。設定を直したら失敗したチェックを再実行する。
+
+`main` へのマージ後に公開が失敗した場合は、原因を直して **Publish documentation and release** の **Re-run failed jobs** を実行する。準備 PR やバージョン更新は繰り返さなくてよい。既存のタグがあれば、そのコミットから配布を再開する。
 
 <!-- site:end -->

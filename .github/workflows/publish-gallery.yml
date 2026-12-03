@@ -16,6 +16,9 @@ jobs:
   build:
     if: github.repository == 'mitchi-0719/remotion-ai-studio' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

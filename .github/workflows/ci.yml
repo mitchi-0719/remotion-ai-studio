@@ -23,6 +23,8 @@ jobs:
   branch-policy:
     if: github.repository == 'mitchi-0719/remotion-ai-studio' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: read
     steps:
       - name: Enforce branch flow and naming rules
         env:
@@ -35,5 +37,15 @@ jobs:
           fi
           if [ "$BASE_REF" = "develop" ] && ! echo "$HEAD_REF" | grep -Eq '^[a-z0-9-]+/.+'; then
             echo "::error::develop への PR は <prefix>/<作業内容 or issue番号> 形式の作業ブランチから作成してください (現在: $HEAD_REF)"
+            exit 1
+          fi
+      - name: Check Pages publishing source
+        if: github.base_ref == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type') || build_type=
+          if [[ "$build_type" != workflow ]]; then
+            echo "::error::GitHub Pages の公開元を確認できません。$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/pages で Build and deployment → Source を GitHub Actions に設定し、このチェックを再実行してください。"
             exit 1
           fi
