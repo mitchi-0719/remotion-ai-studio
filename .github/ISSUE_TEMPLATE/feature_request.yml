@@ -6,14 +6,19 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: 解決したい課題・背景
-      description: どのような制作シーンで困っているか教えてください。
+      label: 使いたい動画や場面
+      description: 何を作っていて、どの場面で必要かを教えてください。
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: 提案内容
-      description: 実現したい機能やコンポーネントの案を記載してください。
+      label: 欲しい見た目・動き・機能
+      description: どう表示され、何を調整できるとよいか教えてください。コンポーネント名や実装案は任意です。
     validations:
       required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考画像・動画・既存のコンポーネント（任意）
+      description: スクリーンショットを添付するか、動画やギャラリー項目の URL を貼ってください。
