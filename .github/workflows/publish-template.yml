@@ -1,0 +1,86 @@
+name: Publish template
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-template-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'mitchi-0719/remotion-ai-studio'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release tag
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+      - name: Publish template snapshot
+        env:
+          TEMPLATE_DEPLOY_KEY: ${{ secrets.TEMPLATE_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          : "${TEMPLATE_DEPLOY_KEY:?Configure the template deploy key}"
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          install -m 600 /dev/null "$work/key"
+          printf '%s\n' "$TEMPLATE_DEPLOY_KEY" > "$work/key"
+          unset TEMPLATE_DEPLOY_KEY
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$work/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $work/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$work/known_hosts"
+
+          mkdir "$work/snapshot"
+          git archive HEAD | tar -xf - -C "$work/snapshot"
+          git clone git@github.com:mitchi-0719/remotion-ai-studio-template.git "$work/template"
+          cd "$work/template"
+          if git rev-parse --verify HEAD >/dev/null 2>&1; then
+            git switch main
+          else
+            git symbolic-ref HEAD refs/heads/main
+          fi
+          rsync -a --delete --exclude='/.git/' "$work/snapshot/" ./
+          git add --all --force
+          existing=$(git tag --list "$GITHUB_REF_NAME")
+          if [[ -n "$existing" ]]; then
+            git diff --cached --exit-code "$existing" --
+            exit 0
+          fi
+          previous=$(git tag --list 'v*' --sort=-version:refname | sed -n '1p')
+          if [[ -n "$previous" && "$(printf '%s\n' "$previous" "$GITHUB_REF_NAME" | sort -V | tail -n 1)" != "$GITHUB_REF_NAME" ]]; then
+            echo "::error::A newer template version is already published"
+            exit 1
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --allow-empty -m "Publish $GITHUB_REF_NAME" -m "Source: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$GITHUB_REF_NAME"
+          git tag "$GITHUB_REF_NAME"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/$GITHUB_REF_NAME"
+
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            flags=()
+            if [[ "$GITHUB_REF_NAME" == v0.* ]]; then
+              flags+=(--prerelease)
+            fi
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "$GITHUB_REF_NAME" --generate-notes "${flags[@]}"
+          fi

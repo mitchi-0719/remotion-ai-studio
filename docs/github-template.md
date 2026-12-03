@@ -4,19 +4,13 @@
 
 GitHub は既定ブランチのファイルを一式コピーします。**Include all branches** を選ぶと全ブランチが対象になります。開発元で設定したブランチ保護やリポジトリ単位のルールセットはコピー対象外です。作成先が組織に属する場合、その組織のルールセットが適用されることがあります。[GitHub テンプレートの仕様](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
 
-## 配布用リポジトリを公開する（メンテナー向け）
+## 配布の仕組み（メンテナー向け）
 
-開発元のクローンで、配布したいコミットやリリースタグを指定して書き出します。`.gitattributes` の `export-ignore` により、`.github/`（Issue・PR テンプレート、CI、ブランチ制約、リリース設定）と `out/`（書き出し済み動画）を除外します。
+開発元の `main` に入ったリリースコミットへバージョンタグを push すると、GitHub Actions の **Publish template** が実行されます。リリースコミットの準備手順は [コントリビューションガイド](https://github.com/mitchi-0719/remotion-ai-studio/blob/develop/.github/CONTRIBUTING.md#リリース手順メンテナー向け) にあります。
 
-```bash
-git archive --format=zip --output=remotion-ai-studio-template.zip HEAD
-```
+Actions はタグのファイルを `git archive` で書き出します。`.gitattributes` の `export-ignore` により、`.github/` と `out/` が除外されます。配布先の `main` と同名の配布タグを同時に更新し、開発元で GitHub Release を公開します。タグと内容が一致していれば失敗した実行を再実行できます。
 
-1. GitHub に配布専用のリポジトリを作り、ZIP を展開したファイルを `main` にコミットして push します。
-2. 配布用リポジトリで **Settings → Template repository** を有効にします。配布したスナップショットにはバージョンタグを付けます。
-3. 利用者向けに配布用リポジトリへのリンクを案内し、開発元の **Template repository** 設定を解除します。
-
-次回からは、新しい ZIP の内容に合わせて配布用リポジトリのファイルを更新します。削除されたファイルも差分に含め、確認してからコミットとタグを追加してください。
+配布用リポジトリの更新には、配布先に登録した書き込み可能なデプロイキーを使います。秘密鍵は開発元の Actions シークレット `TEMPLATE_DEPLOY_KEY` に登録します。Issue・PR は開発元で受け付けます。[配布用リポジトリ](https://github.com/mitchi-0719/remotion-ai-studio-template)
 
 ## 作成済みのリポジトリに更新を取り込む
 
