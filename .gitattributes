@@ -1,3 +1,7 @@
+# GitHub の配布用テンプレートに含めないファイル
+/.github export-ignore
+/out export-ignore
+
 # Git LFS tracking for large rendered videos in out/
 out/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 out/**/*.mov filter=lfs diff=lfs merge=lfs -text
