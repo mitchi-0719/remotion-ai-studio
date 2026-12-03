@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
 ### Added
 
 - GitHub Pages に制作ガイド、共通コンポーネントのギャラリー、リリースノートを追加。ギャラリーでは静止画・GIF・音源サンプルを確認できます。
@@ -49,5 +51,6 @@
 - Playwright + ffmpeg 操作デモ自動録画ランナー（`pnpm record:demo`）
 - サンプル動画 `StudioIntro` および各種ドキュメント・AI エージェント向けスキル
 
-[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/mitchi-0719/remotion-ai-studio/releases/tag/v0.1.0
