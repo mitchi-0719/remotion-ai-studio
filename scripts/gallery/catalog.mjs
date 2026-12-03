@@ -116,14 +116,14 @@ export const catalog = [
       {
         name: "SfxCue",
         description: "クリックや場面の切り替えに、短い効果音を1回鳴らします。",
-        audio: [{ path: "common/audio/sfx-pop.mp3", label: "ポップ音" }],
+        audio: [{ path: "common/sfx/sfx-pop.mp3", label: "ポップ音" }],
       },
       {
         name: "BgmTrack",
         description:
           "背景に音楽を流します。ループや冒頭・末尾のフェードを調整できます。",
         audio: [
-          { path: "common/audio/bgm-studio-pulse.mp3", label: "Studio Pulse" },
+          { path: "common/bgm/bgm-studio-pulse.mp3", label: "Studio Pulse" },
         ],
       },
     ],

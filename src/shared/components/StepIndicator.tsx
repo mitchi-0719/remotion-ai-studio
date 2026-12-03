@@ -1,3 +1,11 @@
+import { Composition, useCurrentFrame, useVideoConfig } from "remotion";
+import { zColor } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Centered } from "./previewSupport";
+import { Background } from "./Background";
+import { ProgressBar } from "./ProgressBar";
 import { Fragment, type CSSProperties, type FC } from "react";
 import { THEME } from "../theme";
 
@@ -91,3 +99,49 @@ export const StepIndicator: FC<StepIndicatorProps> = ({
     </div>
   );
 };
+
+export const stepsPreviewSchema = z.object({
+  steps: z.array(z.string()).min(1).max(4),
+  accentColor: zColor(),
+});
+
+export function StepsPreview({
+  steps,
+  accentColor,
+  showProgress = true,
+}: z.infer<typeof stepsPreviewSchema> & { showProgress?: boolean }) {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <Background>
+      <Centered>
+        <StepIndicator
+          steps={steps}
+          activeStepIndex={Math.floor(
+            (frame * steps.length) / durationInFrames,
+          )}
+          brandColor={accentColor}
+        />
+      </Centered>
+      {showProgress && <ProgressBar color={accentColor} />}
+    </Background>
+  );
+}
+
+function StepIndicatorPreview(props: z.infer<typeof stepsPreviewSchema>) {
+  return <StepsPreview {...props} showProgress={false} />;
+}
+
+export const StepIndicatorPreviewComposition = () => (
+  <Composition
+    id="StepIndicator"
+    component={StepIndicatorPreview}
+    schema={stepsPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      steps: ["素材を配置", "編集", "書き出し"],
+      accentColor: "#2563eb",
+    }}
+  />
+);

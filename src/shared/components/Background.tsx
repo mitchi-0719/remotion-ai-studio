@@ -1,3 +1,8 @@
+import { Composition } from "remotion";
+import { zColor } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { THEME } from "../theme";
@@ -37,3 +42,20 @@ export const Background: React.FC<BackgroundProps> = ({
     </AbsoluteFill>
   );
 };
+
+const backgroundPreviewSchema = z.object({
+  from: zColor(),
+  to: zColor(),
+  showGrid: z.boolean(),
+});
+
+export const BackgroundPreviewComposition = () => (
+  <Composition
+    id="Background"
+    component={Background}
+    schema={backgroundPreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{ from: "#0b1020", to: "#141c33", showGrid: true }}
+  />
+);

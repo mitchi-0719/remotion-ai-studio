@@ -135,7 +135,7 @@ try {
       continue;
     }
 
-    const id = `Shared${entry.name}`;
+    const id = entry.name;
     await remotion(
       "still",
       bundle,

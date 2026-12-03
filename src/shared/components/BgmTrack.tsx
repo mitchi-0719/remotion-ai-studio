@@ -1,9 +1,16 @@
+import { Composition } from "remotion";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { playbackSchema } from "./previewSupport";
+import { Background } from "./Background";
+import { TitleCard } from "./TitleCard";
 import type React from "react";
 import { Audio } from "@remotion/media";
 import { interpolate, staticFile, useVideoConfig } from "remotion";
 
 export interface BgmTrackProps {
-  /** public/ 配下の相対パス (例: "common/audio/bgm-studio-pulse.mp3") */
+  /** public/ 配下の相対パス (例: "common/bgm/bgm-studio-pulse.mp3") */
   src: string;
   enabled: boolean;
   volume: number;
@@ -61,3 +68,37 @@ export const BgmTrack: React.FC<BgmTrackProps> = ({
     />
   );
 };
+
+const bgmPreviewSchema = playbackSchema.extend({
+  src: z.string(),
+  loop: z.boolean(),
+  fadeInFrames: z.number().int().nonnegative(),
+  fadeOutFrames: z.number().int().nonnegative(),
+});
+
+function BgmPreview(props: z.infer<typeof bgmPreviewSchema>) {
+  return (
+    <Background>
+      <TitleCard title="BgmTrack" subtitle="再生してフェードを確認" />
+      <BgmTrack {...props} />
+    </Background>
+  );
+}
+
+export const BgmTrackPreviewComposition = () => (
+  <Composition
+    id="BgmTrack"
+    component={BgmPreview}
+    schema={bgmPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      src: "common/bgm/bgm-studio-pulse.mp3",
+      enabled: true,
+      volume: 0.4,
+      loop: true,
+      fadeInFrames: 30,
+      fadeOutFrames: 45,
+    }}
+  />
+);

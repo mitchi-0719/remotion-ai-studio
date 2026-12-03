@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zTextarea } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { useFadeInOut } from "../hooks/useMotion";
@@ -50,3 +56,30 @@ export const Subtitle: React.FC<SubtitleProps> = ({
     </AbsoluteFill>
   );
 };
+
+const subtitlePreviewSchema = z.object({
+  text: zTextarea(),
+  bottomOffset: z.number().nonnegative(),
+});
+
+function SubtitlePreview(props: z.infer<typeof subtitlePreviewSchema>) {
+  return (
+    <Background>
+      <Subtitle {...props} />
+    </Background>
+  );
+}
+
+export const SubtitlePreviewComposition = () => (
+  <Composition
+    id="Subtitle"
+    component={SubtitlePreview}
+    schema={subtitlePreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      text: "字幕の出入りを確認します。",
+      bottomOffset: 72,
+    }}
+  />
+);

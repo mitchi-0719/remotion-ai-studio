@@ -1,8 +1,12 @@
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   escapeRegExp,
   extractPropsFromExtraArgs,
+  findCompositionRegistration,
   normalizeTtsService,
   parsePropsArg,
   resolveDefaultNarrationEngineFromRootContent,
@@ -30,6 +34,31 @@ describe("scripts/render.mjs", () => {
     assert.throws(() =>
       normalizeTtsService("unknown-engine", { strict: true }),
     );
+  });
+
+  it("finds a moved composition and reads defaults using its video directory", () => {
+    const source = mkdtempSync(join(tmpdir(), "remotion-registration-"));
+    try {
+      const video = join(source, "videos", "custom-slug");
+      mkdirSync(video, { recursive: true });
+      writeFileSync(join(source, "Root.tsx"), "<LaunchCompositions />");
+      writeFileSync(
+        join(video, "index.tsx"),
+        '<Folder name="Demo"><Composition id="Launch" defaultProps={{ narrationEngine: "aivis" }} /></Folder>',
+      );
+      const registration = findCompositionRegistration("Launch", source);
+      assert.equal(registration.slug, "custom-slug");
+      assert.equal(
+        resolveDefaultNarrationEngineFromRootContent(
+          registration.content,
+          "Launch",
+        ),
+        "aivis",
+      );
+      assert.equal(findCompositionRegistration("Other", source), null);
+    } finally {
+      rmSync(source, { recursive: true, force: true });
+    }
   });
 
   it("converts PascalCase to kebab-case", () => {

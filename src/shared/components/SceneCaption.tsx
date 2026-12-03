@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zColor, zTextarea } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import type React from "react";
 import {
   AbsoluteFill,
@@ -107,3 +113,36 @@ export const SceneCaption: React.FC<SceneCaptionProps> = ({
     </AbsoluteFill>
   );
 };
+
+const sceneCaptionPreviewSchema = z.object({
+  stepLabel: z.string(),
+  caption: zTextarea(),
+  brandColor: zColor(),
+  surfaceColor: zColor(),
+  textColor: zColor(),
+});
+
+function SceneCaptionPreview(props: z.infer<typeof sceneCaptionPreviewSchema>) {
+  return (
+    <Background>
+      <SceneCaption {...props} />
+    </Background>
+  );
+}
+
+export const SceneCaptionPreviewComposition = () => (
+  <Composition
+    id="SceneCaption"
+    component={SceneCaptionPreview}
+    schema={sceneCaptionPreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      stepLabel: "STEP 01",
+      caption: "素材をタイムラインに配置します。",
+      brandColor: "#2563eb",
+      surfaceColor: "#ffffff",
+      textColor: "#0f172a",
+    }}
+  />
+);

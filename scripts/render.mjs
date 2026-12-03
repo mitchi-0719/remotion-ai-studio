@@ -83,11 +83,32 @@ export function getCompositionBlockFromRootContent(content, compId) {
   return { content: cleaned, block: cleaned.slice(compStart, compEnd) };
 }
 
-function getCompositionBlockFromRoot(compId) {
-  const rootPath = path.resolve("src/Root.tsx");
-  if (!fs.existsSync(rootPath)) return null;
-  const content = fs.readFileSync(rootPath, "utf8");
-  return getCompositionBlockFromRootContent(content, compId);
+export function findCompositionRegistration(
+  compId,
+  sourceDir = path.resolve("src"),
+) {
+  // 従来の Root.tsx 登録も引き続き扱う。
+  const rootPath = path.join(sourceDir, "Root.tsx");
+  if (fs.existsSync(rootPath)) {
+    const content = fs.readFileSync(rootPath, "utf8");
+    if (getCompositionBlockFromRootContent(content, compId)) {
+      return { content, slug: resolveSlugFromRootContent(content, compId) };
+    }
+  }
+
+  const videos = path.join(sourceDir, "videos");
+  if (!fs.existsSync(videos)) return null;
+  for (const directory of fs.readdirSync(videos, { withFileTypes: true })) {
+    if (!directory.isDirectory() || !SLUG_PATTERN.test(directory.name))
+      continue;
+    const index = path.join(videos, directory.name, "index.tsx");
+    if (!fs.existsSync(index)) continue;
+    const content = fs.readFileSync(index, "utf8");
+    if (getCompositionBlockFromRootContent(content, compId)) {
+      return { content, slug: directory.name };
+    }
+  }
+  return null;
 }
 
 export function resolveSlugFromRootContent(content, compId) {
@@ -223,13 +244,8 @@ function main() {
     process.exit(1);
   }
 
-  const rootComp = getCompositionBlockFromRoot(compositionId);
-  const slug =
-    explicitSlug ??
-    (rootComp
-      ? resolveSlugFromRootContent(rootComp.content, compositionId)
-      : null) ??
-    toKebabCase(compositionId);
+  const registration = findCompositionRegistration(compositionId);
+  const slug = explicitSlug ?? registration?.slug ?? toKebabCase(compositionId);
 
   const existingPropsInfo = extractPropsFromExtraArgs(extraArgs);
   const existingPropsObj = existingPropsInfo
@@ -239,18 +255,18 @@ function main() {
   const normalizedExplicitTts = normalizeTtsService(explicitTts, {
     strict: true,
   });
-  const defaultEngineFromRoot = rootComp
+  const defaultEngine = registration
     ? resolveDefaultNarrationEngineFromRootContent(
-        rootComp.content,
+        registration.content,
         compositionId,
       )
     : null;
   const ttsService =
     normalizedExplicitTts ??
     normalizeTtsService(existingPropsObj?.narrationEngine) ??
-    defaultEngineFromRoot;
+    defaultEngine;
 
-  if (normalizedExplicitTts && rootComp && !defaultEngineFromRoot) {
+  if (normalizedExplicitTts && registration && !defaultEngine) {
     console.warn(
       `警告: Composition "${compositionId}" の defaultProps に narrationEngine が定義されていません。--tts ${normalizedExplicitTts} が反映されない可能性があります。`,
     );

@@ -12,9 +12,9 @@ AIが動画の土台を生成し、人間がRemotion Studio上でテロップ・
 
 ## ディレクトリ構成
 
-- `src/Root.tsx`: 全動画のエントリーポイント。カテゴリ・案件ごとに Remotion の `<Folder name="...">` で整理する。
+- `src/Root.tsx`: 全動画のエントリーポイント。各動画の登録コンポーネントと共通プレビューを集約する。
 - `src/videos/<video-slug>/`（エイリアス: `@videos/*`、`video-slug` は英小文字とハイフンのみ `^[a-z]+(?:-[a-z]+)*$`）: 動画ごとのコード。
-  - `index.tsx`: タイムライン本体
+  - `index.tsx`: タイムライン本体と `<Folder>`・`<Composition>` の登録
   - `schema.ts`: `zod` スキーマ定義
   - `scenes/`: 必要に応じてシーン単位のコンポーネントを分割
 - `src/shared/`（エイリアス: `@shared/*`）: 複数動画で使い回す共通パーツ。
@@ -24,7 +24,7 @@ AIが動画の土台を生成し、人間がRemotion Studio上でテロップ・
   - `theme/`: カラー・フォント・解像度プリセット（`THEME`, `VIDEO_PRESETS`, `DEFAULT_FPS`）
   - `utils/`: タイミング変換などのユーティリティ（`sec()` 等）
   - 新規作成の前に `src/shared/` に再利用できるコンポーネントがないか確認する。
-- `public/common/`: 全動画共通のアセット（ロゴ・効果音・BGMなど）。
+- `public/common/`: 全動画共通のアセット（効果音は `sfx/`、BGM は `bgm/`）。
 - `public/<video-slug>/`: 動画固有の録画MP4・画像・ロゴ。
 - `scripts/`: 制作補助スクリプト（新規動画の雛形生成は `pnpm new:video <slug>`、操作デモ撮影は `pnpm record:demo <scenario.mjs>`、ナレーション生成は `pnpm tts:voicevox <script.json>` / `pnpm tts:aivis <script.json>` / `pnpm tts:elevenlabs <script.json>`、ElevenLabs 公式 CLI は `pnpm elevenlabs <subcommand>`、試作書き出しは `pnpm render:draft <CompositionId>`、本番書き出しは `pnpm render <CompositionId>`）。
 - `docs/`: ユーザー・AI 向けドキュメント（`tts-setup.md`, `workflow.md`, `shared-components.md`）。
