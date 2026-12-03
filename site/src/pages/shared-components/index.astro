@@ -1,0 +1,38 @@
+---
+import ComponentPreview from "../../components/ComponentPreview.astro";
+import Reference from "../../layouts/Reference.astro";
+import "../../styles/gallery.css";
+import { audioNote, groups } from "../../lib/components.mjs";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const sections = groups.map(({ id, title }) => ({ id, label: title }));
+---
+
+<Reference
+  title="共通コンポーネント"
+  active="shared-components/"
+  sections={sections}
+>
+  <h1>共通コンポーネント</h1>
+  <p>
+    動画に使う部品を用途別に探し、その場で見本を確認できます。部品名を開くと、構造や調整できる
+    Props を確認できます。
+  </p>
+  {groups.map(({ id, title, entries }) => (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      {id === "audio" && <p set:html={audioNote} />}
+      <ul class="component-list">
+        {entries.map((entry) => (
+          <li id={entry.name}>
+            <a href={`${base}shared-components/${entry.name}/`}>
+              <code>{entry.name}</code>
+            </a>
+            <p set:html={entry.description} />
+            <ComponentPreview entry={entry} compact />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Reference>

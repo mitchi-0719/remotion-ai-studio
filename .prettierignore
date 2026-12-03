@@ -5,3 +5,4 @@ out/
 pnpm-lock.yaml
 .agents/
 skills-lock.json
+.astro/

@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zTextarea } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { useSpringPop } from "../hooks/useMotion";
@@ -97,3 +103,32 @@ export const TitleCard: React.FC<TitleCardProps> = ({
     </AbsoluteFill>
   );
 };
+
+const titlePreviewSchema = z.object({
+  badge: z.string(),
+  title: zTextarea(),
+  subtitle: zTextarea(),
+});
+
+function TitlePreview(props: z.infer<typeof titlePreviewSchema>) {
+  return (
+    <Background>
+      <TitleCard {...props} />
+    </Background>
+  );
+}
+
+export const TitleCardPreviewComposition = () => (
+  <Composition
+    id="TitleCard"
+    component={TitlePreview}
+    schema={titlePreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      badge: "COMPONENT PREVIEW",
+      title: "TitleCard プレビュー",
+      subtitle: "共通コンポーネント単体の見た目を確認できます",
+    }}
+  />
+);

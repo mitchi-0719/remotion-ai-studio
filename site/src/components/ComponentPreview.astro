@@ -1,0 +1,55 @@
+---
+import { descriptions } from "../lib/components.mjs";
+import { audioFile } from "../lib/media.mjs";
+
+const { entry, compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const media = `${base}gallery/media/${entry.name}`;
+const samples = compact ? entry.audio?.slice(0, 1) : entry.audio;
+---
+
+{!entry.audio && (
+  <picture>
+    {entry.gif && (
+      <source
+        media="(prefers-reduced-motion: no-preference)"
+        srcset={`${media}-loop.gif`}
+        type="image/gif"
+      />
+    )}
+    <img
+      class="component-media"
+      src={`${media}.jpeg`}
+      loading={compact ? "lazy" : undefined}
+      width="640"
+      height="360"
+      alt={`${entry.name} の表示例`}
+    />
+  </picture>
+)}
+{entry.audio && (
+  <>
+    <ul class="sample-list">
+      {samples.map((sample, index) => {
+        const sampleId = `${entry.name}-sample-${index}`;
+        const filename = sample.path.split("/").at(-1) ?? sample.path;
+        const usage = descriptions.get(filename)?.description;
+        return (
+          <li>
+            <p id={sampleId} class="sample-label">
+              {sample.label ?? filename}
+              {usage && <span set:html={usage} />}
+            </p>
+            <audio
+              controls
+              loading={compact ? "lazy" : undefined}
+              preload="none"
+              aria-labelledby={sampleId}
+              src={`${base}gallery/media/${audioFile(entry, index)}`}
+            ></audio>
+          </li>
+        );
+      })}
+    </ul>
+  </>
+)}

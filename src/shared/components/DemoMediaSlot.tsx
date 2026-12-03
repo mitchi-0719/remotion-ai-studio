@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
+import { TitleCard } from "./TitleCard";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Video } from "@remotion/media";
@@ -97,3 +103,50 @@ export const DemoMediaSlot: React.FC<DemoMediaSlotProps> = ({
 
   return <>{fallback}</>;
 };
+
+const mediaPreviewSchema = z.object({
+  videoFile: z.string().describe("public/ からの相対パス。空欄で代替表示"),
+  playbackRate: z.number().min(0.25).max(4),
+  muted: z.boolean(),
+  objectFit: z.enum(["contain", "cover", "fill"]),
+});
+
+export function MediaFallback() {
+  return (
+    <Background showGrid={false}>
+      <TitleCard
+        badge="デモ素材未設定"
+        title="操作画面の見本"
+        subtitle="Props の videoFile に動画を指定できます"
+      />
+    </Background>
+  );
+}
+
+function MediaPreview(props: z.infer<typeof mediaPreviewSchema>) {
+  return (
+    <Background>
+      <DemoMediaSlot
+        key={props.videoFile}
+        {...props}
+        fallback={<MediaFallback />}
+      />
+    </Background>
+  );
+}
+
+export const DemoMediaSlotPreviewComposition = () => (
+  <Composition
+    id="DemoMediaSlot"
+    component={MediaPreview}
+    schema={mediaPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      videoFile: "",
+      playbackRate: 1,
+      muted: true,
+      objectFit: "contain",
+    }}
+  />
+);

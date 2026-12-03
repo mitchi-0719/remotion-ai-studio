@@ -1,3 +1,10 @@
+import { Composition } from "remotion";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Centered } from "./previewSupport";
+import { Background } from "./Background";
+import { BadgePill } from "./BadgePill";
 import type React from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME } from "../theme";
@@ -120,3 +127,43 @@ export const ZoomCamera: React.FC<ZoomCameraProps> = ({
     </div>
   );
 };
+
+const zoomPreviewSchema = z.object({
+  zoomScale: z.number().min(1).max(4),
+  focusX: z.number().min(0).max(100),
+  focusY: z.number().min(0).max(100),
+  showHighlight: z.boolean(),
+});
+
+function ZoomPreview(props: z.infer<typeof zoomPreviewSchema>) {
+  return (
+    <Background>
+      <ZoomCamera {...props} highlightWidth={410} highlightHeight={100}>
+        <Centered>
+          <BadgePill
+            label="ズームの注目箇所"
+            color="#93c5fd"
+            fontSize={32}
+            showDot
+          />
+        </Centered>
+      </ZoomCamera>
+    </Background>
+  );
+}
+
+export const ZoomCameraPreviewComposition = () => (
+  <Composition
+    id="ZoomCamera"
+    component={ZoomPreview}
+    schema={zoomPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      zoomScale: 1.6,
+      focusX: 50,
+      focusY: 50,
+      showHighlight: true,
+    }}
+  />
+);

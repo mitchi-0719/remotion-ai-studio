@@ -53,9 +53,9 @@ export type ${pascal}Props = z.infer<typeof ${pascal}Schema>;
 // 2. index.tsx（タイムライン本体 + props連動の総尺計算）
 const indexCode = `import type React from "react";
 import type { CalculateMetadataFunction } from "remotion";
-import { AbsoluteFill, Sequence } from "remotion";
-import { BgmTrack, DEFAULT_FPS, THEME, sec } from "@shared/index";
-import type { ${pascal}Props } from "./schema";
+import { AbsoluteFill, Composition, Folder, Sequence } from "remotion";
+import { BgmTrack, DEFAULT_FPS, THEME, VIDEO_PRESETS, sec } from "@shared/index";
+import { ${pascal}Schema, type ${pascal}Props } from "./schema";
 
 export const calculate${pascal}Metadata: CalculateMetadataFunction<${pascal}Props> = ({
   props,
@@ -90,7 +90,7 @@ export const ${pascal}Video: React.FC<${pascal}Props> = ({
       }}
     >
       <BgmTrack
-        src="common/audio/bgm-studio-pulse.mp3"
+        src="common/bgm/bgm-studio-pulse.mp3"
         enabled={enableAudio}
         volume={bgmVolume}
       />
@@ -143,6 +143,33 @@ export const ${pascal}Video: React.FC<${pascal}Props> = ({
     </AbsoluteFill>
   );
 };
+
+export const ${pascal}Compositions = () => (
+  <Folder name="${pascal}">
+    <Composition
+      id="${pascal}"
+      component={${pascal}Video}
+      schema={${pascal}Schema}
+      calculateMetadata={calculate${pascal}Metadata}
+      {...VIDEO_PRESETS.landscape1080p}
+      durationInFrames={sec(10)}
+      defaultProps={{
+        title: "${pascal}",
+        subtitle: "ここにサブコピーを入力",
+        backgroundColor: "#0f172a",
+        textColor: "#f8fafc",
+        accentColor: "#38bdf8",
+        introSec: 5,
+        outroSec: 5,
+        enableAudio: true,
+        bgmVolume: 0.12,
+        sfxVolume: 0.38,
+        narrationVolume: 0.95,
+        narrationEngine: "voicevox",
+      }}
+    />
+  </Folder>
+);
 `;
 
 fs.writeFileSync(path.join(videoDir, "schema.ts"), schemaCode, "utf8");
@@ -158,33 +185,9 @@ console.log(`作成完了:
   - public/${slug}/
   - out/${slug}/
 
-以下を src/Root.tsx に追加してください（defaultProps は Studio 保存対応のためインライン記述）:
+src/Root.tsx に次の import と登録コンポーネントを追加してください:
 
-import { ${pascal}Video, calculate${pascal}Metadata } from "@videos/${slug}";
-import { ${pascal}Schema } from "@videos/${slug}/schema";
+import { ${pascal}Compositions } from "@videos/${slug}";
 
-<Folder name="${pascal}">
-  <Composition
-    id="${pascal}"
-    component={${pascal}Video}
-    schema={${pascal}Schema}
-    calculateMetadata={calculate${pascal}Metadata}
-    {...VIDEO_PRESETS.landscape1080p}
-    durationInFrames={sec(10)}
-    defaultProps={{
-      title: "${pascal}",
-      subtitle: "ここにサブコピーを入力",
-      backgroundColor: "#0f172a",
-      textColor: "#f8fafc",
-      accentColor: "#38bdf8",
-      introSec: 5,
-      outroSec: 5,
-      enableAudio: true,
-      bgmVolume: 0.12,
-      sfxVolume: 0.38,
-      narrationVolume: 0.95,
-      narrationEngine: "voicevox",
-    }}
-  />
-</Folder>
+<${pascal}Compositions />
 `);

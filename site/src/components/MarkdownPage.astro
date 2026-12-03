@@ -1,0 +1,21 @@
+---
+import Reference from "../layouts/Reference.astro";
+import { renderDocument } from "../lib/markdown.mjs";
+
+const markdown = import.meta.glob("../../../docs/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const { title, sections, content } = renderDocument(
+  markdown[`../../../${page.source}`],
+  page.source,
+  base,
+);
+---
+
+<Reference title={title} active={page.file} sections={sections}>
+  <Fragment set:html={content} />
+</Reference>

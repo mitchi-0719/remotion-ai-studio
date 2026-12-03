@@ -1,0 +1,65 @@
+---
+import "../styles/docs.css";
+import { github, pages } from "../lib/markdown.mjs";
+
+const { title, active, sections = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const navigation = pages;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      href={`${base}favicon-32.png`}
+      type="image/png"
+      sizes="32x32"
+    />
+    <title>{title} | Remotion AI Studio</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      本文へ移動
+    </a>
+    <header class="site-header">
+      <a class="brand" href={base}>
+        Remotion AI Studio
+      </a>
+      <a href={github}>GitHub</a>
+    </header>
+    <div class="layout">
+      <nav aria-label="ドキュメント" class="site-nav">
+        <ul>
+          {navigation.map(({ file, label }) => (
+            <li>
+              <a
+                href={base + (file === "index.html" ? "" : file)}
+                aria-current={file === active ? "page" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      {sections.length > 0 && (
+        <nav aria-label="ページ内目次" class="toc">
+          <p>このページの目次</p>
+          <ul>
+            {sections.map(({ id, label }) => (
+              <li>
+                <a href={`#${id}`}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </body>
+</html>

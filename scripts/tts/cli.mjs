@@ -3,6 +3,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   detectEngineUrl,
+  ENGINE_PRESETS,
+  generateConfiguredNarration,
   generateNarrationSuite,
   inspectNarrationSuite,
   listSpeakers,
@@ -46,6 +48,9 @@ function getPositionalArgs() {
 function printHelp() {
   console.error("使い方:");
   console.error(
+    "  設定済みを一括実行:    pnpm tts <script.json|script.mjs> [--only name] [--out-dir path]",
+  );
+  console.error(
     "  VOICEVOX で一括生成:    pnpm tts:voicevox <script.json|script.mjs>",
   );
   console.error(
@@ -85,6 +90,31 @@ function printHelp() {
   console.error(
     "  --list-speakers / --list-voices       話者・スタイル一覧を表示",
   );
+}
+
+const all = args.includes("--all");
+if (args.includes("--help") || args.includes("-h")) {
+  printHelp();
+  process.exit(0);
+}
+if (
+  all &&
+  args.some((arg) =>
+    [
+      "--engine",
+      "--url",
+      "--speaker",
+      "--voice",
+      "--inspect",
+      "--list-speakers",
+      "--list-voices",
+    ].includes(arg.split("=")[0]),
+  )
+) {
+  console.error(
+    "エラー: 一括実行で指定できるオプションは --only と --out-dir です。個別設定は台本またはエンジン別コマンドを使用してください。",
+  );
+  process.exit(1);
 }
 
 const engine = normalizeEngine(getFlagValue("--engine") ?? "voicevox");
@@ -150,7 +180,34 @@ if (resolved.endsWith(".json")) {
   config = typeof raw === "function" ? await raw() : raw;
 }
 
-if (args.includes("--inspect")) {
+if (all) {
+  const describeResult = ({ engine, status, reason, count, outDir }) => {
+    const label = ENGINE_PRESETS[engine].label;
+    if (status === "generated")
+      return `${label}: 生成成功 (${count}件) → ${outDir}`;
+    return `${label}: ${status === "skipped" ? "スキップ" : "失敗"} — ${reason}`;
+  };
+  try {
+    const results = await generateConfiguredNarration(config, {
+      only,
+      outDir,
+      onResult: (result) => {
+        if (result.status !== "generated")
+          console.error(describeResult(result));
+      },
+    });
+    console.log("\nTTS 実行結果");
+    for (const result of results) console.log(`  ${describeResult(result)}`);
+    process.exitCode =
+      results.some((result) => result.status === "failed") ||
+      !results.some((result) => result.status === "generated")
+        ? 1
+        : 0;
+  } catch (error) {
+    console.error(`エラー: ${error.message}`);
+    process.exitCode = 1;
+  }
+} else if (args.includes("--inspect")) {
   const info = await inspectNarrationSuite(config, {
     engine,
     preferredUrl,
@@ -159,13 +216,13 @@ if (args.includes("--inspect")) {
   });
   console.log(JSON.stringify(info, null, 2));
   process.exit(0);
+} else {
+  const summary = await generateNarrationSuite(config, {
+    engine,
+    preferredUrl,
+    speakerId,
+    outDir,
+    only,
+  });
+  console.log(JSON.stringify(summary.results, null, 2));
 }
-
-const summary = await generateNarrationSuite(config, {
-  engine,
-  preferredUrl,
-  speakerId,
-  outDir,
-  only,
-});
-console.log(JSON.stringify(summary.results, null, 2));
