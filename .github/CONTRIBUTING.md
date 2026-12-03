@@ -12,6 +12,8 @@ pnpm install
 
 ## 変更・PR のルール
 
+作業ブランチは開発元の `develop` から作り、PR の送り先も `develop` にしてください。GitHub テンプレートから始めた場合も、開発元を fork して修正を作業ブランチに移せます。
+
 1. **品質チェックをすべて通す**
    PR 作成前に必ず以下を実行し、エラー・フォーマット崩れがないことを確認してください：
 
@@ -35,13 +37,16 @@ pnpm install
 
 ## リリース手順（メンテナー向け）
 
-1. `CHANGELOG.md` の `[Unreleased]` に変更点が記載されていることを確認する。
-2. リリーススクリプトを実行する（`pnpm check` 実行 → `package.json` / `CHANGELOG.md` 更新 → コミット & タグ作成）：
+1. `develop` からリリース準備ブランチを作り、`CHANGELOG.md` の `[Unreleased]` に変更点が記載されていることを確認する。
+2. リリーススクリプトを実行する（`pnpm check` → `package.json` / `CHANGELOG.md` 更新 → ローカルコミット・タグ作成）。
    ```bash
    pnpm release patch   # または minor / major
    ```
-3. リモートへ push する（または `--push` オプションを付けて実行する）：
+3. 作業ブランチのみを push し、PR で `develop` に取り込む。続けて `develop` から `main` へマージする。
+4. `main` を fetch し、バージョンに対応するローカルタグを `origin/main` に付け直してから、タグを明示的に push する。以下のバージョンは例。
    ```bash
-   git push origin HEAD --follow-tags
+   git fetch origin main
+   git tag -f -a v0.1.1 origin/main -m 'Release v0.1.1'
+   git push origin refs/tags/v0.1.1
    ```
-4. GitHub の Releases 画面で「Generate release notes」を実行し、リリースを公開する。
+5. Actions の **Publish template** が配布先の `main` と同名タグを更新し、開発元の GitHub Release を公開する。`v0.*` はプレリリースとして公開する。
