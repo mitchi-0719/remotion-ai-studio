@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - 配布専用テンプレートと、バージョンタグを起点とする自動配布
@@ -32,3 +34,6 @@
 - VOICEVOX / AivisSpeech / ElevenLabs 共通ナレーション生成 CLI（`pnpm tts:*`）
 - Playwright + ffmpeg 操作デモ自動録画ランナー（`pnpm record:demo`）
 - サンプル動画 `StudioIntro` および各種ドキュメント・AI エージェント向けスキル
+
+[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mitchi-0719/remotion-ai-studio/releases/tag/v0.1.0
