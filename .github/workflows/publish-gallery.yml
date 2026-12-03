@@ -1,4 +1,4 @@
-name: Publish documentation
+name: Publish documentation and release
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: documentation-pages
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
@@ -28,6 +28,7 @@ jobs:
           cache: pnpm
       - uses: actions/configure-pages@v5
       - run: pnpm install --frozen-lockfile
+      - run: pnpm check
       - run: pnpm docs:build
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -45,3 +46,11 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  release:
+    needs: deploy
+    uses: ./.github/workflows/publish-template.yml
+    permissions:
+      contents: write
+    secrets:
+      TEMPLATE_DEPLOY_KEY: ${{ secrets.TEMPLATE_DEPLOY_KEY }}

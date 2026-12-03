@@ -57,18 +57,13 @@ pnpm install
 
 ## リリース手順（メンテナー向け）
 
-1. `develop` からリリース準備ブランチを作り、`CHANGELOG.md` の `[Unreleased]` に変更点が記載されていることを確認する。
-2. リリーススクリプトを実行する（`pnpm check` → `package.json` / `CHANGELOG.md` 更新 → ローカルコミット・タグ作成）。
+1. `develop` からリリース準備ブランチを作り、`CHANGELOG.md` の `[Unreleased]` を確認してからリリーススクリプトを実行する。`pnpm check` が通ると、バージョンと変更履歴を更新した準備コミットを作成し、`--push` を指定した場合は作業ブランチを push する。
    ```bash
-   pnpm release patch   # または minor / major
+   pnpm release patch --push   # または minor / major
    ```
-3. 作業ブランチのみを push し、PR で `develop` に取り込む。続けて `develop` から `main` へマージする。
-4. `main` を fetch し、バージョンに対応するローカルタグを `origin/main` に付け直してから、タグを明示的に push する。以下のバージョンは例。
-   ```bash
-   git fetch origin main
-   git tag -f -a v0.1.1 origin/main -m 'Release v0.1.1'
-   git push origin refs/tags/v0.1.1
-   ```
-5. Actions の **Publish template** が配布先の `main` と同名タグを更新し、開発元の GitHub Release を公開する。`v0.*` はプレリリースとして公開する。
+2. 作業ブランチを PR で `develop` に取り込み、`develop` から `main` へマージする。
+3. Actions の **Publish documentation and release** の成功を確認する。品質チェックと Pages の公開後に、バージョンタグの作成、テンプレートの配布、GitHub Release の作成が順に進む。`v0.*` はプレリリースとして公開する。
+
+初回は開発元の **Settings → Pages → Source** を **GitHub Actions** に設定する。失敗した場合は Actions の失敗箇所を直し、同じ実行を再実行する。既存のタグがあれば、そのコミットから配布を再開する。
 
 <!-- site:end -->
