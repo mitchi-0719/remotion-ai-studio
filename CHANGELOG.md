@@ -10,6 +10,7 @@
 - GitHub Pages に制作ガイド、共通コンポーネントのギャラリー、リリースノートを追加。ギャラリーでは静止画・GIF・音源サンプルを確認できます。
 - 共通コンポーネントに `BeforeAfter`、`CalloutCard`、`Checklist`、`MetricCard`、`QuoteCard`、`ShortcutKeys` を追加。サンプル用の BGM と効果音も追加しました。
 - `pnpm tts` で、利用できる TTS エンジンのナレーションを一括生成できるようになりました。
+- `main` に新しいバージョンが入ると、GitHub Pages の公開に続いて、タグ作成・テンプレート配布・GitHub Release の作成まで自動で進むようになりました。
 
 ### Changed
 

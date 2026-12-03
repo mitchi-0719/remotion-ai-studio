@@ -185,22 +185,17 @@ function main() {
 
   runOrThrow("git", ["add", "package.json", "CHANGELOG.md"]);
   runOrThrow("git", ["commit", "-m", `chore: release ${tagName}`]);
-  runOrThrow("git", ["tag", "-a", tagName, "-m", `Release ${tagName}`]);
 
-  console.log(`\nリリースコミットとタグ (${tagName}) を作成しました。`);
+  console.log(`\n${tagName} のリリース準備コミットを作成しました。`);
 
   if (push) {
-    runOrThrow("git", ["push", "origin", "HEAD", "--follow-tags"]);
-    console.log(
-      `\nGitHub Releases でリリースノートを作成してください:\n  ${REPO_URL}/releases/new?tag=${tagName}`,
-    );
+    runOrThrow("git", ["push", "--no-follow-tags", "-u", "origin", "HEAD"]);
   } else {
-    console.log("\n次のコマンドでリモートへ反映できます:");
-    console.log("  git push origin HEAD --follow-tags");
-    console.log(
-      `\nその後、GitHub Releases でリリースノートを作成してください:\n  ${REPO_URL}/releases/new?tag=${tagName}`,
-    );
+    console.log("  git push --no-follow-tags -u origin HEAD");
   }
+  console.log(
+    "作業ブランチを develop に取り込み、develop を main にマージすると GitHub Actions が公開します。",
+  );
 }
 
 if (

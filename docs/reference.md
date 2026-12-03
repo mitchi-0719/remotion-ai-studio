@@ -58,19 +58,19 @@ pnpm skills:install
 
 ## 開発・公開コマンド
 
-| コマンド                                             | 用途                                                            |
-| ---------------------------------------------------- | --------------------------------------------------------------- |
-| `pnpm docs:dev`                                      | GitHub Pages と同じ公式ドキュメントをローカルで表示             |
-| `pnpm docs:build`                                    | 公式ドキュメントとプレビューを `build/docs/` に生成             |
-| `pnpm gallery:build`                                 | 共通部品の静止画・GIF・試聴音源を `build/gallery/media/` に生成 |
-| `node scripts/generate-common-audio.mjs`             | 同梱の共通効果音・BGM のうち追加音源18点を再生成                |
-| `pnpm format` / `pnpm lint:fix`                      | 整形・Lint の自動修正                                           |
-| `pnpm upgrade`                                       | Remotion 関連パッケージを更新                                   |
-| `pnpm voicevox:gen <narration.json>`                 | `pnpm tts:voicevox` の互換エイリアス                            |
-| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | 型チェック・Lint・フォーマット確認                              |
-| `pnpm test`                                          | スクリプト群のユニットテスト実行                                |
-| `pnpm check`                                         | 上記チェック・テストを一括実行（ローカル・CI 共通）             |
-| `pnpm release <patch\|minor\|major>`                 | バージョン更新・`CHANGELOG.md` 反映・リリースコミット＆タグ作成 |
+| コマンド                                             | 用途                                                             |
+| ---------------------------------------------------- | ---------------------------------------------------------------- |
+| `pnpm docs:dev`                                      | GitHub Pages と同じ公式ドキュメントをローカルで表示              |
+| `pnpm docs:build`                                    | 公式ドキュメントとプレビューを `build/docs/` に生成              |
+| `pnpm gallery:build`                                 | 共通部品の静止画・GIF・試聴音源を `build/gallery/media/` に生成  |
+| `node scripts/generate-common-audio.mjs`             | 同梱の共通効果音・BGM のうち追加音源18点を再生成                 |
+| `pnpm format` / `pnpm lint:fix`                      | 整形・Lint の自動修正                                            |
+| `pnpm upgrade`                                       | Remotion 関連パッケージを更新                                    |
+| `pnpm voicevox:gen <narration.json>`                 | `pnpm tts:voicevox` の互換エイリアス                             |
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | 型チェック・Lint・フォーマット確認                               |
+| `pnpm test`                                          | スクリプト群のユニットテスト実行                                 |
+| `pnpm check`                                         | 上記チェック・テストを一括実行（ローカル・CI 共通）              |
+| `pnpm release <patch\|minor\|major>`                 | バージョンと `CHANGELOG.md` を更新してリリース準備コミットを作成 |
 
 <!-- site:end -->
 
@@ -111,7 +111,7 @@ remotion-ai-studio/
 │   ├── generate-common-audio.mjs # 共通 BGM・効果音の再生成
 │   ├── gallery/              # Remotion による静止画・GIF の自動生成
 │   ├── docs/                 # ドキュメントのビルドとローカル配信
-│   └── release.mjs           # リリースコミット・タグ作成
+│   └── release.mjs           # リリース準備コミットを作成
 ├── public/                   # Remotion が staticFile() で参照する素材
 │   ├── common/               # 共通の BGM（bgm/）と効果音（sfx/）
 │   └── <video-slug>/          # 動画固有の素材（narration/<service>/、demo-*.mp4 等）

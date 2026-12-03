@@ -8,7 +8,7 @@ GitHub は既定ブランチのファイルを一式コピーします。**Inclu
 
 ## 配布の仕組み（メンテナー向け）
 
-開発元の `main` に入ったリリースコミットへバージョンタグを push すると、GitHub Actions の **Publish template** が実行されます。リリースコミットの準備手順は [コントリビューションガイド](../CONTRIBUTING.md#リリース手順メンテナー向け) にあります。
+開発元の `main` を更新すると、GitHub Actions の **Publish documentation and release** が品質チェックとドキュメントの公開を実行します。`package.json` のバージョンに対応する GitHub Release が公開済みなら配布を省略し、未公開ならタグを用意して配布を進めます。準備手順は [コントリビューションガイド](../CONTRIBUTING.md#リリース手順メンテナー向け) にあります。
 
 Actions はタグのファイルを `git archive` で書き出します。`.gitattributes` の `export-ignore` により、`.github/` と `out/` が除外されます。配布先の `main` と同名の配布タグを同時に更新し、開発元で GitHub Release を公開します。タグと内容が一致していれば失敗した実行を再実行できます。
 
