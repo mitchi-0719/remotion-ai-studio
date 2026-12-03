@@ -3,7 +3,7 @@ import Reference from "../layouts/Reference.astro";
 import { renderDocument } from "../lib/markdown.mjs";
 
 const markdown = import.meta.glob(
-  ["../../../docs/*.md", "../../../CONTRIBUTING.md"],
+  ["../../../docs/*.md", "../../../CONTRIBUTING.md", "../../../CHANGELOG.md"],
   {
     query: "?raw",
     import: "default",

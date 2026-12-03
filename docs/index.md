@@ -12,7 +12,7 @@ AI エージェントと作る、編集できる動画制作テンプレート�
 
 ## ローカルでサンプルを開く
 
-Node.js 22 以降、pnpm、ffmpeg を用意します。動画制作を始める場合は [配布用テンプレート](https://github.com/mitchi-0719/remotion-ai-studio-template) の **Use this template** から自分のリポジトリを作れます。
+Node.js 22.23.4 以降の 22 系、または 24 以降と、pnpm、ffmpeg を用意します。動画制作を始める場合は [配布用テンプレート](https://github.com/mitchi-0719/remotion-ai-studio-template) の **Use this template** から自分のリポジトリを作れます。
 
 ```bash
 git clone https://github.com/mitchi-0719/remotion-ai-studio.git
@@ -26,8 +26,6 @@ Remotion Studio で **Demo → StudioIntro** を開くとサンプル動画を�
 <!-- site:internal -->
 
 ## ドキュメントをローカルで見る
-
-ドキュメントのビルドには Node.js 22.23.4 以降が必要です。
 
 ```bash
 pnpm docs:dev

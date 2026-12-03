@@ -50,7 +50,7 @@ describe("scripts/release.mjs", () => {
       "https://github.com/example/repo",
     );
     assert.match(updated, /## \[Unreleased\]\s+## \[1\.1\.0\] - 2026-12-10/);
-    assert.match(updated, /- 新機能/);
+    assert.match(updated, /- 新機能\n\n## \[1\.0\.0\]/);
     assert.match(
       updated,
       /\[Unreleased\]: https:\/\/github\.com\/example\/repo\/compare\/v1\.1\.0\.\.\.HEAD/,

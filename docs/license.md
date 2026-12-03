@@ -12,7 +12,7 @@
 
 ## 同梱ナレーションのクレジット
 
-- **AivisSpeech** — `public/studio-intro/narration/aivis/`。使用した音声モデルの条件が適用されます。[AivisSpeech FAQ](https://aivis-project.com/faq)
+- **AivisSpeech: にせ（ノーマル）** — `public/studio-intro/narration/aivis/` のサンプルナレーションに使用しています。モデル制作者は「にせ」、モデルのライセンスは ACML 1.0 です。このテンプレートには、サンプル動画やプレビューで再生するための生成済み MP3 を同梱しています。ACML 1.0 は、禁止用途に該当しない営利・非営利の利用を認めており、クレジット表記は任意です。[モデル配布ページ](https://hub.aivis-project.com/aivm-models/6d11c6c2-f4a4-4435-887e-23dd60f8b8dd) · [ACML 1.0](https://github.com/Aivis-Project/ACML/blob/master/ACML-1.0.md)
 
 ## 動画や音声を公開するとき
 

@@ -79,7 +79,7 @@ export function updateChangelogContent(
     content.slice(0, idx) +
     `${unreleasedHeading}\n\n` +
     releaseSection +
-    (rest ? `\n${rest.replace(/^\n+/, "")}` : "\n");
+    (rest ? `\n\n${rest.replace(/^\n+/, "")}` : "\n");
 
   // 末尾の比較リンクを更新
   const prevComparePattern =
@@ -140,7 +140,7 @@ function main() {
   const pkg = JSON.parse(pkgRaw);
   const newVersion = bumpVersion(pkg.version, bump);
   const tagName = `v${newVersion}`;
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = new Date().toLocaleDateString("sv-SE");
 
   if (!dryRun) {
     const statusRes = spawnSync("git", ["status", "--porcelain"], {
@@ -166,7 +166,7 @@ function main() {
   const nextPkgText = `${JSON.stringify(nextPkg, null, 2)}\n`;
   const changelogRaw = fs.existsSync(changelogPath)
     ? fs.readFileSync(changelogPath, "utf8")
-    : "# Changelog\n\n## [Unreleased]\n";
+    : "# リリースノート\n\n## [Unreleased]\n";
   const nextChangelog = updateChangelogContent(
     changelogRaw,
     newVersion,

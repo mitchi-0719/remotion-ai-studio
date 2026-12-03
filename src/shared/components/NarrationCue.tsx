@@ -88,7 +88,7 @@ export const NarrationCuePreviewComposition = () => (
     durationInFrames={sec(10)}
     {...VIDEO_PRESETS.landscape1080p}
     defaultProps={{
-      engine: "voicevox",
+      engine: "aivis",
       enabled: true,
       volume: 0.8,
       startSec: 0.5,

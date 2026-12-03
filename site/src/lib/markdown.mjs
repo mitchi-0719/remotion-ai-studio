@@ -30,6 +30,11 @@ export const pages = [
     label: "テンプレート運用",
   },
   {
+    source: "CHANGELOG.md",
+    file: "release-notes/",
+    label: "リリースノート",
+  },
+  {
     source: "CONTRIBUTING.md",
     file: "contributing/",
     label: "コントリビュート",

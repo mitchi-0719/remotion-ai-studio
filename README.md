@@ -2,7 +2,7 @@
 
 AI コーディングエージェント（**Antigravity / Codex / Claude Code** 等）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
-**[公式ドキュメント](https://mitchi-0719.github.io/remotion-ai-studio/)** に、セットアップ、動画制作、音声合成の手順をまとめています。[共通コンポーネント](https://mitchi-0719.github.io/remotion-ai-studio/shared-components/) では、構造や Props と一緒に見本を確認できます。
+**[公式ドキュメント](https://mitchi-0719.github.io/remotion-ai-studio/)** に、セットアップ、動画制作、音声合成の手順をまとめています。[共通コンポーネント](https://mitchi-0719.github.io/remotion-ai-studio/shared-components/) では、構造や Props と一緒に見本を確認できます。バージョンごとの変更は [リリースノート](https://mitchi-0719.github.io/remotion-ai-studio/release-notes/) にまとめています。
 
 ドキュメントを手元で確認するには、依存関係をインストールして `pnpm docs:dev` を実行し、[ローカルプレビュー](http://127.0.0.1:4174/) を開きます。
 
@@ -55,7 +55,7 @@ GitHub で自分の動画制作リポジトリを作るには、配布用リポ�
 
 ### ローカルで試す
 
-**前提**: Node.js v22+ / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
+**前提**: Node.js 22.23.4 以降の 22 系、または 24 以降 / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
 
 ```bash
 git clone https://github.com/mitchi-0719/remotion-ai-studio.git
