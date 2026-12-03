@@ -2,6 +2,12 @@
 
 `remotion-ai-studio` へのコントリビューションを歓迎します！バグ報告・機能提案・ドキュメント改善・共通コンポーネントの強化など、どのような形でも大歓迎です。
 
+## 共通コンポーネントの提案
+
+[ギャラリー](https://mitchi-0719.github.io/remotion-ai-studio/) で既存の部品を確認できます。新しい部品や改善案は [Feature Request](https://github.com/mitchi-0719/remotion-ai-studio/issues/new?template=feature_request.yml) から送ってください。使いたい場面と、欲しい見た目・動きを書いてもらえると検討しやすくなります。
+
+部品を追加する PR には、Studio の個別プレビュー、`docs/shared-components.md` の説明、`scripts/gallery/catalog.mjs` の見本を追加してください。ギャラリーのローカル確認と公開手順は [共通コンポーネントカタログ](../docs/shared-components.md#公開ギャラリーの更新) にあります。
+
 ## 開発環境のセットアップ
 
 ```bash

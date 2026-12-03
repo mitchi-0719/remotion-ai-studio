@@ -2,6 +2,8 @@
 
 AI コーディングエージェント（**Antigravity / Codex / Claude Code** 等）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
+共通部品を探すなら **[共通コンポーネントギャラリー](https://mitchi-0719.github.io/remotion-ai-studio/)** へ。画像・動画・試聴サンプルで見比べられます。
+
 ![Remotion AI Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
 
 ## サンプル動画（`StudioIntro`・29.5秒・音声付き）
