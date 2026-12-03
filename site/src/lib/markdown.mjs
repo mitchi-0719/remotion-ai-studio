@@ -25,7 +25,7 @@ export const pages = [
     label: "テンプレート運用",
   },
   {
-    source: "docs/contributing.md",
+    source: "CONTRIBUTING.md",
     file: "contributing/",
     label: "コントリビュート",
   },

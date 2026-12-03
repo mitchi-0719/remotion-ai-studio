@@ -39,4 +39,4 @@ pnpm docs:dev
 
 ## 困ったとき
 
-部品の要望やバグは [GitHub Issues](https://github.com/mitchi-0719/remotion-ai-studio/issues) で受け付けています。[コントリビュートガイド](./contributing.md) に提案や PR の手順をまとめています。
+部品の要望やバグは [GitHub Issues](https://github.com/mitchi-0719/remotion-ai-studio/issues) で受け付けています。[コントリビュートガイド](../CONTRIBUTING.md) に提案や PR の手順をまとめています。

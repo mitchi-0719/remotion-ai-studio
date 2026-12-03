@@ -78,17 +78,17 @@ AI エージェント向け外部公式スキル（`remotion-dev/skills` 等）�
 
 ## リポジトリ内の資料
 
-バグ報告・機能提案・本体への PR は開発元で受け付けます。PR は開発元を fork して `develop` に送ってください。[Issue](https://github.com/mitchi-0719/remotion-ai-studio/issues) · [コントリビューションガイド](https://github.com/mitchi-0719/remotion-ai-studio/blob/develop/.github/CONTRIBUTING.md) · [テンプレートの更新手順](./docs/github-template.md)
+バグ報告・機能提案・本体への PR は開発元で受け付けます。PR は開発元を fork して `develop` に送ってください。[Issue](https://github.com/mitchi-0719/remotion-ai-studio/issues) · [コントリビューションガイド](./CONTRIBUTING.md) · [テンプレートの更新手順](./docs/github-template.md)
 
-| ドキュメント                                                                                              | 内容                                                               |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [docs/workflow.md](./docs/workflow.md)                                                                    | 動画制作の標準フロー・AI エージェント活用ガイド・プロンプト例      |
-| [docs/tts-setup.md](./docs/tts-setup.md)                                                                  | VOICEVOX / AivisSpeech / ElevenLabs のセットアップ・比較書き出し   |
-| [docs/shared-components.md](./docs/shared-components.md)                                                  | `@shared/index` 共通コンポーネント・Zod スキーマ リファレンス      |
-| [docs/reference.md](./docs/reference.md)                                                                  | 動作環境・全コマンド一覧・ディレクトリ構成・Git LFS 運用・規約詳細 |
-| [CHANGELOG.md](./CHANGELOG.md)                                                                            | バージョンごとの変更履歴                                           |
-| [CONTRIBUTING.md](https://github.com/mitchi-0719/remotion-ai-studio/blob/develop/.github/CONTRIBUTING.md) | コントリビューション・リリース手順                                 |
-| [SECURITY.md](./SECURITY.md)                                                                              | セキュリティポリシー・API キー管理方針                             |
+| ドキュメント                                             | 内容                                                               |
+| -------------------------------------------------------- | ------------------------------------------------------------------ |
+| [docs/workflow.md](./docs/workflow.md)                   | 動画制作の標準フロー・AI エージェント活用ガイド・プロンプト例      |
+| [docs/tts-setup.md](./docs/tts-setup.md)                 | VOICEVOX / AivisSpeech / ElevenLabs のセットアップ・比較書き出し   |
+| [docs/shared-components.md](./docs/shared-components.md) | `@shared/index` 共通コンポーネント・Zod スキーマ リファレンス      |
+| [docs/reference.md](./docs/reference.md)                 | 動作環境・全コマンド一覧・ディレクトリ構成・Git LFS 運用・規約詳細 |
+| [CHANGELOG.md](./CHANGELOG.md)                           | バージョンごとの変更履歴                                           |
+| [CONTRIBUTING.md](./CONTRIBUTING.md)                     | コントリビューション・リリース手順                                 |
+| [SECURITY.md](./SECURITY.md)                             | セキュリティポリシー・API キー管理方針                             |
 
 ## ライセンス
 
