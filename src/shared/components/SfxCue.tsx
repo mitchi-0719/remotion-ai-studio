@@ -10,16 +10,17 @@ import { Audio } from "@remotion/media";
 import { Sequence, staticFile } from "remotion";
 
 export interface SfxCueProps {
+  /** 現在のシーンまたはコンポジションを基準にした再生開始フレーム。 */
   from: number;
+  /** public/ 配下の相対パス。例: common/sfx/sfx-pop.mp3。 */
   src: string;
   enabled: boolean;
   volume: number;
+  /** 効果音を再生できる区間の長さ。区間より長い素材は末尾が切れます。 */
   durationInFrames?: number;
 }
 
-/**
- * 指定フレームで効果音（SE）を1回鳴らす共通コンポーネント
- */
+/** 指定フレームから短い効果音を一度再生します。 */
 export const SfxCue: React.FC<SfxCueProps> = ({
   from,
   src,

@@ -8,6 +8,7 @@ import { THEME } from "../theme";
 import { panel } from "./presentationPanel";
 import type { ReactElement } from "react";
 
+/** 変更前と変更後の文言を、ひとつのカード内の2区画に並べます。 */
 export function BeforeAfter({
   beforeLabel,
   before,
@@ -16,8 +17,10 @@ export function BeforeAfter({
   accentColor,
 }: {
   beforeLabel: string;
+  /** 変更前の本文。改行を保持します。 */
   before: string;
   afterLabel: string;
+  /** 変更後の本文。改行を保持します。 */
   after: string;
   accentColor: string;
 }): ReactElement {

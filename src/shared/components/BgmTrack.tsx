@@ -13,15 +13,16 @@ export interface BgmTrackProps {
   /** public/ 配下の相対パス (例: "common/bgm/bgm-studio-pulse.mp3") */
   src: string;
   enabled: boolean;
+  /** 基準音量。1 が原音、0 以下では再生しません。 */
   volume: number;
   loop?: boolean;
+  /** 冒頭のフェードインの長さ。単位はフレームで、0 なら即時に基準音量になります。 */
   fadeInFrames?: number;
+  /** 末尾のフェードアウトの長さ。単位はフレームで、0 ならフェードアウトしません。 */
   fadeOutFrames?: number;
 }
 
-/**
- * フェードイン・フェードアウト付きで BGM を再生する共通コンポーネント
- */
+/** BGM を再生し、現在の表示区間の前後で音量をフェードさせます。 */
 export const BgmTrack: React.FC<BgmTrackProps> = ({
   src,
   enabled,

@@ -32,14 +32,14 @@ type NarrationSourceProps =
     };
 
 export type NarrationCueProps = NarrationSourceProps & {
+  /** 現在のシーンまたはコンポジションを基準にした再生開始フレーム。 */
   from: number;
   enabled: boolean;
+  /** 再生音量。1 が原音、0 以下では再生しません。 */
   volume: number;
 };
 
-/**
- * 指定フレームからナレーション音声を再生する共通コンポーネント
- */
+/** 指定フレームからナレーション音源を再生します。音源は直接指定または動画 slug とエンジンから選べます。 */
 export const NarrationCue: React.FC<NarrationCueProps> = (props) => {
   const { from, enabled, volume } = props;
   if (!enabled || volume <= 0 || from < 0) return null;

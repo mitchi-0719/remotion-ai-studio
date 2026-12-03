@@ -12,6 +12,8 @@
 
 部品を追加する PR には、Studio の個別プレビュー、`docs/shared-components.md` の説明、`site/src/data/gallery.json` の見本を追加してください。
 
+実装ファイルの JSDoc には、コンポーネントの用途と Props の単位・制約を短く書きます。使用例や比較は `docs/shared-components.md` に置き、GitHub と Astro で共用します。
+
 <!-- site:internal -->
 
 Pages のレイアウトと表示コンポーネントは `site/src/` にあります。既存部品の説明は Markdown を編集するとリファレンスとギャラリーの両方に反映されます。ギャラリーのローカル確認と公開手順は [共通コンポーネント](./docs/shared-components.md#公開ギャラリーの更新) にあります。

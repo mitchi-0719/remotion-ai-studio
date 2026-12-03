@@ -11,6 +11,7 @@ import { THEME } from "../theme";
 
 export interface StepIndicatorProps {
   steps: string[];
+  /** 現在の手順を示す0始まりの番号。それより前の手順を完了済みとして表示します。 */
   activeStepIndex: number;
   brandColor?: string;
   surfaceColor?: string;
@@ -21,9 +22,7 @@ export interface StepIndicatorProps {
   style?: CSSProperties;
 }
 
-/**
- * 「STEP 01 → STEP 02 → STEP 03」の進行状況を示すインジケーター
- */
+/** 番号付きの手順を横に並べ、完了済み・現在・未完了を色で示します。 */
 export const StepIndicator: FC<StepIndicatorProps> = ({
   steps,
   activeStepIndex,

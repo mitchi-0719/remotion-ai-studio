@@ -11,14 +11,19 @@ import { THEME } from "../theme";
 
 interface ZoomCameraProps {
   zoomScale: number;
+  /** 拡大の基準点の横位置。左端が0%、右端が100%。 */
   focusX: number;
+  /** 拡大の基準点の縦位置。上端が0%、下端が100%。 */
   focusY: number;
   zoomInStartFrame?: number;
   zoomInDuration?: number;
+  /** 縮小を始めるフレーム。省略時は表示区間の尺から算出します。 */
   zoomOutStartFrame?: number;
   zoomOutDuration?: number;
   showHighlight?: boolean;
+  /** ハイライト中心の横位置（%）。省略時は focusX を使います。 */
   highlightX?: number;
+  /** ハイライト中心の縦位置（%）。省略時は focusY を使います。 */
   highlightY?: number;
   highlightColor?: string;
   highlightWidth?: number;
@@ -26,9 +31,7 @@ interface ZoomCameraProps {
   children: React.ReactNode;
 }
 
-/**
- * 指定座標 (focusX%, focusY%) を中心に滑らかにズーム＆ハイライトするカメララッパー
- */
+/** 子要素を指定位置に向かって拡大・縮小し、任意で注目範囲を枠で示します。 */
 export const ZoomCamera: React.FC<ZoomCameraProps> = ({
   zoomScale,
   focusX,

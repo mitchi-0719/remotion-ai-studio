@@ -11,7 +11,9 @@ import { THEME } from "../theme";
 
 interface TitleCardProps {
   badge?: string;
+  /** メインタイトル。改行を保持します。 */
   title: string;
+  /** タイトルの下の補足文。省略時は表示しません。 */
   subtitle?: string;
   accentColor?: string;
   textColor?: string;
@@ -20,6 +22,7 @@ interface TitleCardProps {
   align?: "center" | "left";
 }
 
+/** 動画や章の冒頭に、タイトルと任意のバッジ・サブコピーを表示します。 */
 export const TitleCard: React.FC<TitleCardProps> = ({
   badge,
   title,

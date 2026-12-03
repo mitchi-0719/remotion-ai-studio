@@ -9,6 +9,7 @@ import { THEME } from "../theme";
 import { panel } from "./presentationPanel";
 import type { ReactElement } from "react";
 
+/** 項目を並べ、指定した秒間隔で上から順に完了状態へ切り替えます。 */
 export function Checklist({
   items,
   accentColor,
@@ -16,6 +17,7 @@ export function Checklist({
 }: {
   items: string[];
   accentColor: string;
+  /** 次の項目が完了するまでの秒数。0 では全項目が最初から完了状態です。 */
   intervalSec: number;
 }): ReactElement {
   const frame = useCurrentFrame();

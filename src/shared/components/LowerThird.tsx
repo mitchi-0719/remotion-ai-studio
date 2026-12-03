@@ -11,13 +11,12 @@ import { THEME } from "../theme";
 
 interface LowerThirdProps {
   name: string;
+  /** 名前の下に添える肩書き。省略時は名前だけを表示します。 */
   role?: string;
   accentColor?: string;
 }
 
-/**
- * 話者・トピック紹介用のローワーサード（左下帯テロップ）
- */
+/** 話者名と任意の肩書きを、画面左下にフェードと移動を伴って表示します。 */
 export const LowerThird: React.FC<LowerThirdProps> = ({
   name,
   role,

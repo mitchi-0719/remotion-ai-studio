@@ -11,12 +11,11 @@ import { THEME } from "../theme";
 
 interface SubtitleProps {
   text: string;
+  /** 画面下端から字幕帯までの余白。単位はピクセル。 */
   bottomOffset?: number;
 }
 
-/**
- * 画面下部に表示する共通テロップ（字幕）コンポーネント
- */
+/** 画面下の中央に字幕帯を表示し、表示区間の前後でフェードさせます。 */
 export const Subtitle: React.FC<SubtitleProps> = ({
   text,
   bottomOffset = 72,

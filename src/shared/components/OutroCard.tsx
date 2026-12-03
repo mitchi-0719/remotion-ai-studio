@@ -18,6 +18,7 @@ export interface OutroCardProps {
   title: string;
   closingCopy?: string;
   ctaText?: string;
+  /** 画面に表示する案内先。先頭の http:// または https:// は表示時に取り除きます。 */
   url?: string;
   tags?: string[];
   brandColor?: string;
@@ -28,9 +29,7 @@ export interface OutroCardProps {
   fontFamily?: string;
 }
 
-/**
- * サービス名・締めのコピー・CTA / URL をまとめた汎用エンディングカード
- */
+/** 動画の締めに、タイトルと任意の締めコピー・CTA・URL・タグを表示します。 */
 export const OutroCard: React.FC<OutroCardProps> = ({
   title,
   closingCopy,

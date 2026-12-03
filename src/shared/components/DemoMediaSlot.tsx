@@ -14,16 +14,15 @@ export interface DemoMediaSlotProps {
   basePath?: string;
   /** 動画ファイル名または public/ からの相対パス */
   videoFile: string;
+  /** 再生速度の倍率。1 が素材本来の速度です。 */
   playbackRate?: number;
   muted?: boolean;
   objectFit?: "contain" | "cover" | "fill";
+  /** 動画が空欄・未配置、または存在確認中に表示する要素。 */
   fallback: React.ReactNode;
 }
 
-/**
- * public/<basePath>/<videoFile> が配置されていれば実動画を再生し、
- * 未配置の場合はモックUI（fallback）を表示する共通スロット
- */
+/** 動画ファイルがあれば再生し、未設定や読み込み前は指定の代替画面を表示します。 */
 export const DemoMediaSlot: React.FC<DemoMediaSlotProps> = ({
   basePath,
   videoFile,

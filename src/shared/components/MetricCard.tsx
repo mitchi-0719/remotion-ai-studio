@@ -9,6 +9,7 @@ import { THEME } from "../theme";
 import { panel } from "./presentationPanel";
 import type { ReactElement } from "react";
 
+/** ラベルと単位を添えて、数値をゼロから指定値までカウントアップします。 */
 export function MetricCard({
   label,
   value,
@@ -17,9 +18,12 @@ export function MetricCard({
   durationSec,
 }: {
   label: string;
+  /** カウントアップの到達値。表示時は小数点以下2桁まで整形します。 */
   value: number;
+  /** 数値の直後に表示する単位。空文字で省略できます。 */
   unit: string;
   accentColor: string;
+  /** カウントアップにかける秒数。0 では到達値を即時表示します。 */
   durationSec: number;
 }): ReactElement {
   const frame = useCurrentFrame();
