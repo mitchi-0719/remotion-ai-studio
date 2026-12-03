@@ -1,0 +1,197 @@
+[
+  {
+    "id": "layout",
+    "title": "背景・カード",
+    "entries": [
+      {
+        "name": "Background",
+        "frame": 0
+      },
+      {
+        "name": "TitleCard",
+        "frame": 30
+      },
+      {
+        "name": "BadgePill",
+        "frame": 0
+      },
+      {
+        "name": "FeatureGrid",
+        "frame": 45,
+        "gif": true
+      },
+      {
+        "name": "OutroCard",
+        "frame": 45
+      }
+    ]
+  },
+  {
+    "id": "guidance",
+    "title": "手順・テロップ",
+    "entries": [
+      {
+        "name": "StepIndicator",
+        "frame": 80,
+        "gif": true
+      },
+      {
+        "name": "ProgressBar",
+        "frame": 75,
+        "gif": true
+      },
+      {
+        "name": "Subtitle",
+        "frame": 35,
+        "gif": true
+      },
+      {
+        "name": "LowerThird",
+        "frame": 30
+      },
+      {
+        "name": "SceneCaption",
+        "frame": 40
+      }
+    ]
+  },
+  {
+    "id": "demo",
+    "title": "操作デモ",
+    "entries": [
+      {
+        "name": "BrowserFrame",
+        "frame": 30
+      },
+      {
+        "name": "DemoMediaSlot",
+        "frame": 30
+      },
+      {
+        "name": "ZoomCamera",
+        "frame": 90,
+        "gif": true
+      }
+    ]
+  },
+  {
+    "id": "presentation",
+    "title": "解説・比較",
+    "entries": [
+      {
+        "name": "MetricCard",
+        "frame": 75,
+        "gif": true
+      },
+      {
+        "name": "QuoteCard",
+        "frame": 0
+      },
+      {
+        "name": "ShortcutKeys",
+        "frame": 0
+      },
+      {
+        "name": "CalloutCard",
+        "frame": 0
+      },
+      {
+        "name": "Checklist",
+        "frame": 75,
+        "gif": true
+      },
+      {
+        "name": "BeforeAfter",
+        "frame": 0
+      }
+    ]
+  },
+  {
+    "id": "audio",
+    "title": "音声",
+    "entries": [
+      {
+        "name": "NarrationCue",
+        "audio": [
+          {
+            "label": "AivisSpeech",
+            "path": "studio-intro/narration/aivis/01-hero.mp3",
+            "engine": "aivis"
+          }
+        ]
+      },
+      {
+        "name": "SfxCue",
+        "audio": [
+          {
+            "path": "common/sfx/sfx-pop.mp3",
+            "label": "ポップ音"
+          },
+          {
+            "path": "common/sfx/sfx-tap.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-tick.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-toggle.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-confirm.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-error.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-alert.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-notification.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-rise.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-swipe.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-impact.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-reveal.mp3"
+          },
+          {
+            "path": "common/sfx/sfx-complete.mp3"
+          }
+        ]
+      },
+      {
+        "name": "BgmTrack",
+        "audio": [
+          {
+            "path": "common/bgm/bgm-studio-pulse.mp3",
+            "label": "Studio Pulse"
+          },
+          {
+            "path": "common/bgm/bgm-soft-focus.mp3"
+          },
+          {
+            "path": "common/bgm/bgm-steady-build.mp3"
+          },
+          {
+            "path": "common/bgm/bgm-bright-steps.mp3"
+          },
+          {
+            "path": "common/bgm/bgm-night-grid.mp3"
+          },
+          {
+            "path": "common/bgm/bgm-warm-notes.mp3"
+          },
+          {
+            "path": "common/bgm/bgm-closing-light.mp3"
+          }
+        ]
+      }
+    ]
+  }
+]

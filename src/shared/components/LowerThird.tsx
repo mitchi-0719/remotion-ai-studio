@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zColor } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { useSpringPop } from "../hooks/useMotion";
@@ -5,13 +11,12 @@ import { THEME } from "../theme";
 
 interface LowerThirdProps {
   name: string;
+  /** 名前の下に添える肩書き。省略時は名前だけを表示します。 */
   role?: string;
   accentColor?: string;
 }
 
-/**
- * 話者・トピック紹介用のローワーサード（左下帯テロップ）
- */
+/** 話者名と任意の肩書きを、画面左下にフェードと移動を伴って表示します。 */
 export const LowerThird: React.FC<LowerThirdProps> = ({
   name,
   role,
@@ -69,3 +74,32 @@ export const LowerThird: React.FC<LowerThirdProps> = ({
     </AbsoluteFill>
   );
 };
+
+const lowerThirdPreviewSchema = z.object({
+  name: z.string(),
+  role: z.string(),
+  accentColor: zColor(),
+});
+
+function LowerThirdPreview(props: z.infer<typeof lowerThirdPreviewSchema>) {
+  return (
+    <Background>
+      <LowerThird {...props} />
+    </Background>
+  );
+}
+
+export const LowerThirdPreviewComposition = () => (
+  <Composition
+    id="LowerThird"
+    component={LowerThirdPreview}
+    schema={lowerThirdPreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      name: "山田 花子",
+      role: "動画編集担当",
+      accentColor: "#4f7cff",
+    }}
+  />
+);

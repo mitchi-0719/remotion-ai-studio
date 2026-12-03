@@ -1,0 +1,72 @@
+---
+import ComponentPreview from "../../components/ComponentPreview.astro";
+import Reference from "../../layouts/Reference.astro";
+import "../../styles/gallery.css";
+import { audioNote, groups } from "../../lib/components.mjs";
+import { github } from "../../lib/markdown.mjs";
+import narration from "../../../../src/videos/studio-intro/narration.json";
+
+export function getStaticPaths() {
+  return groups.flatMap((group) =>
+    group.entries.map((entry) => ({
+      params: { component: entry.name },
+      props: { entry, group },
+    })),
+  );
+}
+
+const { entry, group } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const overview = `${base}shared-components/`;
+const script = narration.lines.find(({ name }) => name === "01-hero")?.text;
+---
+
+<Reference title={entry.name} active="shared-components/">
+  <p>
+    <a href={`${overview}#${group.id}`}>共通コンポーネント</a> / {group.title}
+  </p>
+  <h1>{entry.name}</h1>
+  <p set:html={entry.description} />
+
+  <h2>構造と Props</h2>
+  <pre><code>{`import { ${entry.name} } from "@shared/index";`}</code></pre>
+  <p set:html={entry.details} />
+  <p>
+    <a href={`${github}/blob/main/src/shared/components/${entry.name}.tsx`}>
+      実装と Props の型を見る
+    </a>
+  </p>
+
+  <h2>{entry.audio ? "試聴" : "プレビュー"}</h2>
+  {entry.audio && (
+    <>
+      <p set:html={audioNote} />
+      {entry.name === "NarrationCue" && script && (
+        <details>
+          <summary>ナレーション原稿</summary>
+          <p>{script}</p>
+        </details>
+      )}
+    </>
+  )}
+  <ComponentPreview entry={entry} />
+  <p>
+    Remotion Studio を <code>pnpm dev</code> で起動すると{" "}
+    <Fragment set:html={entry.studio} /> で Props を試せます。
+  </p>
+
+  {group.entries.length > 1 && (
+    <section>
+      <h2>同じ用途のコンポーネント</h2>
+      <ul>
+        {group.entries
+          .filter(({ name }) => name !== entry.name)
+          .map(({ name }) => (
+            <li>
+              <a href={`${overview}${name}/`}>{name}</a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  )}
+</Reference>

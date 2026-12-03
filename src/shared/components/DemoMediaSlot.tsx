@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
+import { TitleCard } from "./TitleCard";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Video } from "@remotion/media";
@@ -8,16 +14,15 @@ export interface DemoMediaSlotProps {
   basePath?: string;
   /** 動画ファイル名または public/ からの相対パス */
   videoFile: string;
+  /** 再生速度の倍率。1 が素材本来の速度です。 */
   playbackRate?: number;
   muted?: boolean;
   objectFit?: "contain" | "cover" | "fill";
+  /** 動画が空欄・未配置、または存在確認中に表示する要素。 */
   fallback: React.ReactNode;
 }
 
-/**
- * public/<basePath>/<videoFile> が配置されていれば実動画を再生し、
- * 未配置の場合はモックUI（fallback）を表示する共通スロット
- */
+/** 動画ファイルがあれば再生し、未設定や読み込み前は指定の代替画面を表示します。 */
 export const DemoMediaSlot: React.FC<DemoMediaSlotProps> = ({
   basePath,
   videoFile,
@@ -97,3 +102,50 @@ export const DemoMediaSlot: React.FC<DemoMediaSlotProps> = ({
 
   return <>{fallback}</>;
 };
+
+const mediaPreviewSchema = z.object({
+  videoFile: z.string().describe("public/ からの相対パス。空欄で代替表示"),
+  playbackRate: z.number().min(0.25).max(4),
+  muted: z.boolean(),
+  objectFit: z.enum(["contain", "cover", "fill"]),
+});
+
+export function MediaFallback() {
+  return (
+    <Background showGrid={false}>
+      <TitleCard
+        badge="デモ素材未設定"
+        title="操作画面の見本"
+        subtitle="Props の videoFile に動画を指定できます"
+      />
+    </Background>
+  );
+}
+
+function MediaPreview(props: z.infer<typeof mediaPreviewSchema>) {
+  return (
+    <Background>
+      <DemoMediaSlot
+        key={props.videoFile}
+        {...props}
+        fallback={<MediaFallback />}
+      />
+    </Background>
+  );
+}
+
+export const DemoMediaSlotPreviewComposition = () => (
+  <Composition
+    id="DemoMediaSlot"
+    component={MediaPreview}
+    schema={mediaPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      videoFile: "",
+      playbackRate: 1,
+      muted: true,
+      objectFit: "contain",
+    }}
+  />
+);

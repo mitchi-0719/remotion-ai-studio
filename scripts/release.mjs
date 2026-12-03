@@ -79,7 +79,7 @@ export function updateChangelogContent(
     content.slice(0, idx) +
     `${unreleasedHeading}\n\n` +
     releaseSection +
-    (rest ? `\n${rest.replace(/^\n+/, "")}` : "\n");
+    (rest ? `\n\n${rest.replace(/^\n+/, "")}` : "\n");
 
   // 末尾の比較リンクを更新
   const prevComparePattern =
@@ -140,7 +140,7 @@ function main() {
   const pkg = JSON.parse(pkgRaw);
   const newVersion = bumpVersion(pkg.version, bump);
   const tagName = `v${newVersion}`;
-  const dateStr = new Date().toISOString().slice(0, 10);
+  const dateStr = new Date().toLocaleDateString("sv-SE");
 
   if (!dryRun) {
     const statusRes = spawnSync("git", ["status", "--porcelain"], {
@@ -166,7 +166,7 @@ function main() {
   const nextPkgText = `${JSON.stringify(nextPkg, null, 2)}\n`;
   const changelogRaw = fs.existsSync(changelogPath)
     ? fs.readFileSync(changelogPath, "utf8")
-    : "# Changelog\n\n## [Unreleased]\n";
+    : "# リリースノート\n\n## [Unreleased]\n";
   const nextChangelog = updateChangelogContent(
     changelogRaw,
     newVersion,
@@ -185,22 +185,17 @@ function main() {
 
   runOrThrow("git", ["add", "package.json", "CHANGELOG.md"]);
   runOrThrow("git", ["commit", "-m", `chore: release ${tagName}`]);
-  runOrThrow("git", ["tag", "-a", tagName, "-m", `Release ${tagName}`]);
 
-  console.log(`\nリリースコミットとタグ (${tagName}) を作成しました。`);
+  console.log(`\n${tagName} のリリース準備コミットを作成しました。`);
 
   if (push) {
-    runOrThrow("git", ["push", "origin", "HEAD", "--follow-tags"]);
-    console.log(
-      `\nGitHub Releases でリリースノートを作成してください:\n  ${REPO_URL}/releases/new?tag=${tagName}`,
-    );
+    runOrThrow("git", ["push", "--no-follow-tags", "-u", "origin", "HEAD"]);
   } else {
-    console.log("\n次のコマンドでリモートへ反映できます:");
-    console.log("  git push origin HEAD --follow-tags");
-    console.log(
-      `\nその後、GitHub Releases でリリースノートを作成してください:\n  ${REPO_URL}/releases/new?tag=${tagName}`,
-    );
+    console.log("  git push --no-follow-tags -u origin HEAD");
   }
+  console.log(
+    "作業ブランチを develop に取り込み、develop を main にマージすると GitHub Actions が公開します。",
+  );
 }
 
 if (

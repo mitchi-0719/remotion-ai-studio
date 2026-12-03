@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zColor } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import type React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -8,13 +14,13 @@ export interface ProgressBarProps {
   height?: number;
   color?: string;
   trackColor?: string;
+  /** 左右と指定した端からの余白。単位はピクセルで、0 のときは画面端まで伸びます。 */
   margin?: number;
+  /** 角丸の半径（ピクセル）。margin が正のときだけ適用されます。 */
   borderRadius?: number;
 }
 
-/**
- * 動画全体またはシーン内の進捗を表示するプログレスバー（width % 直接補間で角丸崩れを防止）
- */
+/** 動画やシーンの進捗を、画面の上端または下端の横棒で示します。 */
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   progress,
   position = "top",
@@ -62,3 +68,36 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     </div>
   );
 };
+
+const progressPreviewSchema = z.object({
+  position: z.enum(["top", "bottom"]),
+  color: zColor(),
+  trackColor: zColor(),
+  height: z.number().positive(),
+  margin: z.number().nonnegative(),
+});
+
+function ProgressPreview(props: z.infer<typeof progressPreviewSchema>) {
+  return (
+    <Background>
+      <ProgressBar {...props} />
+    </Background>
+  );
+}
+
+export const ProgressBarPreviewComposition = () => (
+  <Composition
+    id="ProgressBar"
+    component={ProgressPreview}
+    schema={progressPreviewSchema}
+    durationInFrames={sec(4)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      position: "bottom",
+      color: "#60a5fa",
+      trackColor: "#334155",
+      height: 12,
+      margin: 80,
+    }}
+  />
+);

@@ -1,3 +1,11 @@
+import { Composition } from "remotion";
+import { zColor, zTextarea } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Centered } from "./previewSupport";
+import { Background } from "./Background";
+import { BadgePill } from "./BadgePill";
 import type React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME } from "../theme";
@@ -13,21 +21,22 @@ export interface FeatureGridItem {
 export interface FeatureGridProps {
   items: FeatureGridItem[];
   columns?: 2 | 3 | 4;
+  /** 強調するカードの0始まりの番号。all で全件を強調し、省略時は通常表示です。 */
   activeIndex?: number | "all";
   surfaceColor?: string;
   textColor?: string;
   mutedTextColor?: string;
   brandColor?: string;
   borderColor?: string;
+  /** カードの登場をずらす間隔。単位はフレーム。 */
   staggerFrames?: number;
+  /** 先頭カードが登場を始めるフレーム。 */
   startFrame?: number;
   fontFamily?: string;
   style?: React.CSSProperties;
 }
 
-/**
- * 2〜4 カラムの機能紹介・比較カードグリッド（時間差ポップイン＆フォーカス強調対応）
- */
+/** 機能や比較項目を2〜4列のカードで表示し、登場時の時間差と強調を設定できます。 */
 export const FeatureGrid: React.FC<FeatureGridProps> = ({
   items,
   columns = 3,
@@ -150,3 +159,80 @@ export const FeatureGrid: React.FC<FeatureGridProps> = ({
     </div>
   );
 };
+
+export const cardsPreviewSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        badge: z.string(),
+        title: z.string(),
+        description: zTextarea(),
+      }),
+    )
+    .length(3),
+  accentColor: zColor(),
+});
+
+export function CardsPreview({
+  items,
+  accentColor,
+  showBadge = true,
+}: z.infer<typeof cardsPreviewSchema> & { showBadge?: boolean }) {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const activeIndex = Math.floor((frame * items.length) / durationInFrames);
+  return (
+    <Background>
+      <Centered>
+        <FeatureGrid
+          items={items}
+          activeIndex={activeIndex}
+          brandColor={accentColor}
+        />
+        {showBadge && (
+          <div style={{ marginTop: 48 }}>
+            <BadgePill
+              label={items[activeIndex].badge}
+              color={accentColor}
+              showDot
+            />
+          </div>
+        )}
+      </Centered>
+    </Background>
+  );
+}
+
+function FeatureGridPreview(props: z.infer<typeof cardsPreviewSchema>) {
+  return <CardsPreview {...props} showBadge={false} />;
+}
+
+export const FeatureGridPreviewComposition = () => (
+  <Composition
+    id="FeatureGrid"
+    component={FeatureGridPreview}
+    schema={cardsPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      items: [
+        {
+          badge: "素材",
+          title: "素材を配置",
+          description: "画像や操作デモを取り込む",
+        },
+        {
+          badge: "編集",
+          title: "テロップを調整",
+          description: "文言や配色を確認する",
+        },
+        {
+          badge: "出力",
+          title: "書き出し",
+          description: "MP4 で仕上がりを確認する",
+        },
+      ],
+      accentColor: "#2563eb",
+    }}
+  />
+);

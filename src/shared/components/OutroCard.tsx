@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zColor, zTextarea } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import type React from "react";
 import {
   AbsoluteFill,
@@ -12,6 +18,7 @@ export interface OutroCardProps {
   title: string;
   closingCopy?: string;
   ctaText?: string;
+  /** 画面に表示する案内先。先頭の http:// または https:// は表示時に取り除きます。 */
   url?: string;
   tags?: string[];
   brandColor?: string;
@@ -22,9 +29,7 @@ export interface OutroCardProps {
   fontFamily?: string;
 }
 
-/**
- * サービス名・締めのコピー・CTA / URL をまとめた汎用エンディングカード
- */
+/** 動画の締めに、タイトルと任意の締めコピー・CTA・URL・タグを表示します。 */
 export const OutroCard: React.FC<OutroCardProps> = ({
   title,
   closingCopy,
@@ -140,3 +145,38 @@ export const OutroCard: React.FC<OutroCardProps> = ({
     </AbsoluteFill>
   );
 };
+
+const outroPreviewSchema = z.object({
+  title: z.string(),
+  closingCopy: zTextarea(),
+  ctaText: z.string(),
+  url: z.string(),
+  tags: z.array(z.string()),
+  brandColor: zColor(),
+});
+
+function OutroPreview(props: z.infer<typeof outroPreviewSchema>) {
+  return (
+    <Background>
+      <OutroCard {...props} />
+    </Background>
+  );
+}
+
+export const OutroCardPreviewComposition = () => (
+  <Composition
+    id="OutroCard"
+    component={OutroPreview}
+    schema={outroPreviewSchema}
+    durationInFrames={sec(4)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      title: "Remotion AI Studio",
+      closingCopy: "次の動画を作ってみましょう。",
+      ctaText: "pnpm new:video my-product",
+      url: "example.com",
+      tags: ["動画制作", "Remotion"],
+      brandColor: "#2563eb",
+    }}
+  />
+);

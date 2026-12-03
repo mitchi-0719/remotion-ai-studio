@@ -1,8 +1,17 @@
+import { Composition, useCurrentFrame, useVideoConfig } from "remotion";
+import { zColor } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Centered } from "./previewSupport";
+import { Background } from "./Background";
+import { ProgressBar } from "./ProgressBar";
 import { Fragment, type CSSProperties, type FC } from "react";
 import { THEME } from "../theme";
 
 export interface StepIndicatorProps {
   steps: string[];
+  /** 現在の手順を示す0始まりの番号。それより前の手順を完了済みとして表示します。 */
   activeStepIndex: number;
   brandColor?: string;
   surfaceColor?: string;
@@ -13,9 +22,7 @@ export interface StepIndicatorProps {
   style?: CSSProperties;
 }
 
-/**
- * 「STEP 01 → STEP 02 → STEP 03」の進行状況を示すインジケーター
- */
+/** 番号付きの手順を横に並べ、完了済み・現在・未完了を色で示します。 */
 export const StepIndicator: FC<StepIndicatorProps> = ({
   steps,
   activeStepIndex,
@@ -91,3 +98,49 @@ export const StepIndicator: FC<StepIndicatorProps> = ({
     </div>
   );
 };
+
+export const stepsPreviewSchema = z.object({
+  steps: z.array(z.string()).min(1).max(4),
+  accentColor: zColor(),
+});
+
+export function StepsPreview({
+  steps,
+  accentColor,
+  showProgress = true,
+}: z.infer<typeof stepsPreviewSchema> & { showProgress?: boolean }) {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <Background>
+      <Centered>
+        <StepIndicator
+          steps={steps}
+          activeStepIndex={Math.floor(
+            (frame * steps.length) / durationInFrames,
+          )}
+          brandColor={accentColor}
+        />
+      </Centered>
+      {showProgress && <ProgressBar color={accentColor} />}
+    </Background>
+  );
+}
+
+function StepIndicatorPreview(props: z.infer<typeof stepsPreviewSchema>) {
+  return <StepsPreview {...props} showProgress={false} />;
+}
+
+export const StepIndicatorPreviewComposition = () => (
+  <Composition
+    id="StepIndicator"
+    component={StepIndicatorPreview}
+    schema={stepsPreviewSchema}
+    durationInFrames={sec(6)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      steps: ["素材を配置", "編集", "書き出し"],
+      accentColor: "#2563eb",
+    }}
+  />
+);

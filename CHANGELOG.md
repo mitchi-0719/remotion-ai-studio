@@ -1,9 +1,25 @@
-# Changelog
+# リリースノート
 
 このプロジェクトの主要な変更履歴は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に基づいて記録します。
 バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に従います。
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-04
+
+### Added
+
+- GitHub Pages に制作ガイド、共通コンポーネントのギャラリー、リリースノートを追加。ギャラリーでは静止画・GIF・音源サンプルを確認できます。
+- 共通コンポーネントに `BeforeAfter`、`CalloutCard`、`Checklist`、`MetricCard`、`QuoteCard`、`ShortcutKeys` を追加。サンプル用の BGM と効果音も追加しました。
+- `pnpm tts` で、利用できる TTS エンジンのナレーションを一括生成できるようになりました。
+- `main` に新しいバージョンが入ると、GitHub Pages の公開に続いて、タグ作成・テンプレート配布・GitHub Release の作成まで自動で進むようになりました。
+
+### Changed
+
+- サンプル動画 `StudioIntro` をシーンごとに分割し、Studio のプレビュー登録を整理しました。
+- 同梱ナレーションを AivisSpeech に揃え、`NarrationCue` のプレビューも同梱音源で再生できるようにしました。VOICEVOX 版は音源を生成して切り替えられます。
+- 同梱音源の出典と利用条件を、独立したライセンスガイドにまとめました。
+- 対応する Node.js を 22.23.4 以降の 22 系、または 24 以降に更新しました。
 
 ## [0.1.0] - 2026-12-03
 
@@ -35,5 +51,6 @@
 - Playwright + ffmpeg 操作デモ自動録画ランナー（`pnpm record:demo`）
 - サンプル動画 `StudioIntro` および各種ドキュメント・AI エージェント向けスキル
 
-[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/mitchi-0719/remotion-ai-studio/releases/tag/v0.1.0

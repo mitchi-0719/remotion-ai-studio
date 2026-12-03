@@ -1,3 +1,10 @@
+import { Composition } from "remotion";
+import { zColor } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Centered } from "./previewSupport";
+import { Background } from "./Background";
 import type React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME } from "../theme";
@@ -8,15 +15,14 @@ export interface BadgePillProps {
   backgroundColor?: string;
   borderColor?: string;
   showDot?: boolean;
+  /** 登場を遅らせるフレーム数。0 以下では最初から表示します。 */
   delay?: number;
   fontSize?: number;
   fontFamily?: string;
   style?: React.CSSProperties;
 }
 
-/**
- * ステータス・ステップ・カテゴリ表示用の汎用ピルバッジ
- */
+/** カテゴリや状態を示す、角丸のラベルを表示します。 */
 export const BadgePill: React.FC<BadgePillProps> = ({
   label,
   color = "#2563eb",
@@ -71,3 +77,36 @@ export const BadgePill: React.FC<BadgePillProps> = ({
     </div>
   );
 };
+
+const badgePreviewSchema = z.object({
+  label: z.string(),
+  color: zColor(),
+  showDot: z.boolean(),
+  fontSize: z.number().positive(),
+});
+
+function BadgePreview(props: z.infer<typeof badgePreviewSchema>) {
+  return (
+    <Background>
+      <Centered>
+        <BadgePill {...props} />
+      </Centered>
+    </Background>
+  );
+}
+
+export const BadgePillPreviewComposition = () => (
+  <Composition
+    id="BadgePill"
+    component={BadgePreview}
+    schema={badgePreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      label: "編集中",
+      color: "#60a5fa",
+      showDot: true,
+      fontSize: 32,
+    }}
+  />
+);

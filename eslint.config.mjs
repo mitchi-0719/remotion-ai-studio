@@ -106,6 +106,7 @@ const localPlugin = {
 export default [
   {
     ignores: [
+      "**/.astro/**",
       "node_modules/**",
       "build/**",
       "out/**",

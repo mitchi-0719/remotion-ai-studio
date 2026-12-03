@@ -1,8 +1,10 @@
-# 動画制作ワークフロー & AI エージェント活用ガイド
+# 動画制作ワークフロー
 
-このリポジトリは、**AI コーディングエージェント（Antigravity / Codex / Claude Code）が動画の土台を作り、人間が Remotion Studio 上でテロップ・色・尺を微調整して仕上げる**前提で設計されています。
+このリポジトリは、**AI コーディングエージェント（Antigravity / Codex / Claude Code等）が動画の土台を作り、人間が Remotion Studio 上でテロップ・色・尺を微調整して仕上げる**前提で設計されています。
 
 ---
+
+<!-- site:internal -->
 
 ## 1. 対応 AI エージェントと自動読み込み構成
 
@@ -29,7 +31,9 @@
 
 ---
 
-## 2. 標準の制作フロー（1 本の動画を作る流れ）
+<!-- site:end -->
+
+## 1 本の動画を作る流れ
 
 ### Step 1: 構成を相談して合意する
 
@@ -40,13 +44,15 @@ AI に動画の目的・ターゲット・尺・対象サービスのトーン�
 
 ### Step 2: 雛形を作成する
 
+初めて使う場合は [配布用テンプレート](https://github.com/mitchi-0719/remotion-ai-studio-template) の **Use this template** から自分のリポジトリを作成します。
+
 `slug` は**英小文字とハイフンのみ**（例: `my-product`）で作成します。
 
 ```bash
 pnpm new:video my-product
 ```
 
-生成されたスニペットを `src/Root.tsx` に追加します（Remotion Studio の保存機能に対応させるため、`defaultProps` はインラインで記述します）。
+生成された Folder と Composition は `src/videos/<slug>/index.tsx` にあります。コマンドが表示する import と登録コンポーネントを `src/Root.tsx` に追加します。Studio で保存できるよう、各 Composition の `defaultProps` はインラインで記述します。
 
 ### Step 3: 操作デモ動画を撮影する（Web アプリ紹介の場合）
 
@@ -63,6 +69,10 @@ pnpm record:demo <scenario.mjs> --frames
 共通の `src/videos/<slug>/narration.json` を作成し、使いたいエンジンで音声を一括生成します（各エンジンの事前準備は [tts-setup.md](./tts-setup.md) を参照）。
 
 ```bash
+# 設定済みのサービスをまとめて使う
+pnpm tts src/videos/my-product/narration.json
+
+# サービスを選ぶ場合
 pnpm tts:voicevox src/videos/my-product/narration.json
 pnpm tts:aivis src/videos/my-product/narration.json
 pnpm tts:elevenlabs src/videos/my-product/narration.json
@@ -77,7 +87,7 @@ pnpm dev
 ```
 
 - 画面右側の Props パネルから、テロップ文言・各シーンの秒数・配色・ズーム焦点・`narrationEngine` を GUI で調整できます。
-- 調整が終わったら保存ボタン（💾）で `src/Root.tsx` の `defaultProps` へ直接書き戻せます。
+- 調整が終わったら保存ボタン（💾）で `src/videos/<slug>/index.tsx` の `defaultProps` へ直接書き戻せます。
 
 ### Step 6: 試作・比較・本番書き出し
 
@@ -96,6 +106,8 @@ pnpm render MyProduct --tts elevenlabs
 
 ---
 
+<!-- site:internal -->
+
 ## 3. AI への便利なプロンプト例
 
 - **新規動画の企画〜実装**:
@@ -106,3 +118,5 @@ pnpm render MyProduct --tts elevenlabs
   「`src/videos/my-app/narration.json` を AivisSpeech と ElevenLabs の両方で生成して、実測秒数に合わせてシーン尺を調整して。」
 - **効果音の追加**:
   「ElevenLabs で控えめな UI クリック音と通知音を生成して `public/my-app/sfx/` に配置し、シーンの切り替わりに `SfxCue` で入れて。」
+
+<!-- site:end -->

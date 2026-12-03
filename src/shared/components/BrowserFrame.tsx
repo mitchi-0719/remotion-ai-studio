@@ -1,9 +1,19 @@
+import { Composition } from "remotion";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Centered } from "./previewSupport";
+import { Background } from "./Background";
+import { TitleCard } from "./TitleCard";
 import type React from "react";
 import { THEME } from "../theme";
 
 interface BrowserFrameProps {
+  /** アドレスバーに表示する文字列。ページの読み込みは行いません。 */
   url?: string;
+  /** X 軸を中心にした傾き。単位は度。 */
   tiltX?: number;
+  /** Y 軸を中心にした傾き。単位は度。 */
   tiltY?: number;
   scale?: number;
   opacity?: number;
@@ -15,9 +25,7 @@ interface BrowserFrameProps {
   style?: React.CSSProperties;
 }
 
-/**
- * macOS 風ウィンドウヘッダーと 3D チルトに対応した汎用ブラウザ枠
- */
+/** 操作デモやモック画面を、URL バー付きのブラウザ枠に収めます。 */
 export const BrowserFrame: React.FC<BrowserFrameProps> = ({
   url = "https://app.example.com",
   tiltX = 0,
@@ -116,3 +124,32 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     </div>
   );
 };
+
+const browserPreviewSchema = z.object({
+  url: z.string(),
+  tiltX: z.number().min(-30).max(30),
+  tiltY: z.number().min(-30).max(30),
+});
+
+function BrowserPreview(props: z.infer<typeof browserPreviewSchema>) {
+  return (
+    <Background>
+      <Centered>
+        <BrowserFrame {...props} style={{ width: 1200, height: 680 }}>
+          <TitleCard title="ブラウザの表示領域" textColor="#0f172a" />
+        </BrowserFrame>
+      </Centered>
+    </Background>
+  );
+}
+
+export const BrowserFramePreviewComposition = () => (
+  <Composition
+    id="BrowserFrame"
+    component={BrowserPreview}
+    schema={browserPreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{ url: "https://app.example.com", tiltX: 0, tiltY: 0 }}
+  />
+);

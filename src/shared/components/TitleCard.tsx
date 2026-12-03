@@ -1,3 +1,9 @@
+import { Composition } from "remotion";
+import { zTextarea } from "@remotion/zod-types";
+import { z } from "zod";
+import { VIDEO_PRESETS } from "../theme";
+import { sec } from "../utils/timing";
+import { Background } from "./Background";
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { useSpringPop } from "../hooks/useMotion";
@@ -5,7 +11,9 @@ import { THEME } from "../theme";
 
 interface TitleCardProps {
   badge?: string;
+  /** メインタイトル。改行を保持します。 */
   title: string;
+  /** タイトルの下の補足文。省略時は表示しません。 */
   subtitle?: string;
   accentColor?: string;
   textColor?: string;
@@ -14,6 +22,7 @@ interface TitleCardProps {
   align?: "center" | "left";
 }
 
+/** 動画や章の冒頭に、タイトルと任意のバッジ・サブコピーを表示します。 */
 export const TitleCard: React.FC<TitleCardProps> = ({
   badge,
   title,
@@ -97,3 +106,32 @@ export const TitleCard: React.FC<TitleCardProps> = ({
     </AbsoluteFill>
   );
 };
+
+const titlePreviewSchema = z.object({
+  badge: z.string(),
+  title: zTextarea(),
+  subtitle: zTextarea(),
+});
+
+function TitlePreview(props: z.infer<typeof titlePreviewSchema>) {
+  return (
+    <Background>
+      <TitleCard {...props} />
+    </Background>
+  );
+}
+
+export const TitleCardPreviewComposition = () => (
+  <Composition
+    id="TitleCard"
+    component={TitlePreview}
+    schema={titlePreviewSchema}
+    durationInFrames={sec(3)}
+    {...VIDEO_PRESETS.landscape1080p}
+    defaultProps={{
+      badge: "COMPONENT PREVIEW",
+      title: "TitleCard プレビュー",
+      subtitle: "共通コンポーネント単体の見た目を確認できます",
+    }}
+  />
+);

@@ -2,14 +2,26 @@
 
 AI コーディングエージェント（**Antigravity / Codex / Claude Code** 等）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
+## まずは公式ドキュメントへ
+
+**[Remotion AI Studio の公式ドキュメントを開く（GitHub Pages）](https://mitchi-0719.github.io/remotion-ai-studio/)**
+
+初めて使う方は、リンク先の「はじめに」からどうぞ。セットアップ、最初の動画の作り方、音声合成の手順、共通コンポーネントの見本、リリースノートまで、同じサイトから確認できます。
+
+サイトを開けない場合は、[リポジトリ内の「はじめに」](./docs/index.md) からガイドを読めます。
+
 ![Remotion AI Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
 
 ## サンプル動画（`StudioIntro`・29.5秒・音声付き）
 
-> ※ ElevenLabs 版の音声ファイル（`.mp3`）は利用規約（Free プラン非商用限定）への配慮からリポジトリには同梱していません。VOICEVOX / AivisSpeech 版の音声は同梱しているため、クローン直後から再生・書き出しが可能です。
+サンプルのナレーション・効果音・BGM はすべて AI で生成しています。同梱ナレーションのクレジットと利用条件は [ライセンスと利用上の注意](./docs/license.md#同梱ナレーションのクレジット) を参照してください。
+
+> AivisSpeech 版の音声を同梱しており、クローン直後から再生・書き出しが可能です。VOICEVOX Nemo・ElevenLabs 版をローカルで使う場合は、[音声合成のセットアップ](./docs/tts-setup.md) に沿って生成してください。
 
 <details>
 <summary>VOICEVOX Nemo 版を再生</summary>
+
+ナレーション音声：VOICEVOX Nemo（女声1）
 
 https://github.com/user-attachments/assets/1bfeb27e-544a-4983-92f8-5e3dfa81a858
 
@@ -18,12 +30,16 @@ https://github.com/user-attachments/assets/1bfeb27e-544a-4983-92f8-5e3dfa81a858
 <details>
 <summary>AivisSpeech 版を再生</summary>
 
+ナレーション音声：AivisSpeech
+
 https://github.com/user-attachments/assets/7024adfd-2a5c-4af7-87fd-995de544e76e
 
 </details>
 
 <details>
 <summary>ElevenLabs 版を再生（非商用デモ）</summary>
+
+ナレーション音声：[elevenlabs.io](https://elevenlabs.io/)
 
 https://github.com/user-attachments/assets/00b42692-6911-4851-a382-3fc984c00e60
 
@@ -43,7 +59,7 @@ GitHub で自分の動画制作リポジトリを作るには、配布用リポ�
 
 ### ローカルで試す
 
-**前提**: Node.js v22+ / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
+**前提**: Node.js 22.23.4 以降の 22 系、または 24 以降 / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
 
 ```bash
 git clone https://github.com/mitchi-0719/remotion-ai-studio.git
@@ -52,7 +68,7 @@ pnpm install
 pnpm dev
 ```
 
-新しい動画を追加するときは雛形を生成し、表示されるスニペットを `src/Root.tsx` に追加します：
+新しい動画の雛形を生成すると、動画の `index.tsx` に Folder と Composition が作られます。表示された import と登録コンポーネントを `src/Root.tsx` に追加します。
 
 ```bash
 pnpm new:video my-product
@@ -70,22 +86,22 @@ AI エージェント向け外部公式スキル（`remotion-dev/skills` 等）�
 
 👉 詳しいインストール手順・API キー設定・聞き比べ方法は **[音声合成（TTS）セットアップガイド](./docs/tts-setup.md)** を参照してください。
 
-## ドキュメント
+## リポジトリ内の資料
 
-バグ報告・機能提案・本体への PR は開発元で受け付けます。PR は開発元を fork して `develop` に送ってください。[Issue](https://github.com/mitchi-0719/remotion-ai-studio/issues) · [コントリビューションガイド](https://github.com/mitchi-0719/remotion-ai-studio/blob/develop/.github/CONTRIBUTING.md) · [テンプレートの更新手順](./docs/github-template.md)
+ドキュメントを手元で確認するには、依存関係をインストールして `pnpm docs:dev` を実行し、[ローカルプレビュー](http://127.0.0.1:4174/) を開きます。
 
-| ドキュメント                                                                                              | 内容                                                               |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [docs/workflow.md](./docs/workflow.md)                                                                    | 動画制作の標準フロー・AI エージェント活用ガイド・プロンプト例      |
-| [docs/tts-setup.md](./docs/tts-setup.md)                                                                  | VOICEVOX / AivisSpeech / ElevenLabs のセットアップ・比較書き出し   |
-| [docs/shared-components.md](./docs/shared-components.md)                                                  | `@shared/index` 共通コンポーネント・Zod スキーマ リファレンス      |
-| [docs/reference.md](./docs/reference.md)                                                                  | 動作環境・全コマンド一覧・ディレクトリ構成・Git LFS 運用・規約詳細 |
-| [CHANGELOG.md](./CHANGELOG.md)                                                                            | バージョンごとの変更履歴                                           |
-| [CONTRIBUTING.md](https://github.com/mitchi-0719/remotion-ai-studio/blob/develop/.github/CONTRIBUTING.md) | コントリビューション・リリース手順                                 |
-| [SECURITY.md](./SECURITY.md)                                                                              | セキュリティポリシー・API キー管理方針                             |
+バグ報告・機能提案・本体への PR は開発元で受け付けます。PR は開発元を fork して `develop` に送ってください。[Issue](https://github.com/mitchi-0719/remotion-ai-studio/issues) · [コントリビューションガイド](./CONTRIBUTING.md) · [テンプレートの更新手順](./docs/github-template.md)
+
+| ドキュメント                                             | 内容                                                             |
+| -------------------------------------------------------- | ---------------------------------------------------------------- |
+| [docs/workflow.md](./docs/workflow.md)                   | 動画制作の標準フロー・AI エージェント活用ガイド・プロンプト例    |
+| [docs/tts-setup.md](./docs/tts-setup.md)                 | VOICEVOX / AivisSpeech / ElevenLabs のセットアップ・比較書き出し |
+| [docs/shared-components.md](./docs/shared-components.md) | `@shared/index` 共通コンポーネント・Zod スキーマ リファレンス    |
+| [docs/reference.md](./docs/reference.md)                 | 動作環境・全コマンド一覧・ディレクトリ構成・Git LFS 運用         |
+| [CHANGELOG.md](./CHANGELOG.md)                           | バージョンごとの変更履歴                                         |
+| [CONTRIBUTING.md](./CONTRIBUTING.md)                     | コントリビューション・リリース手順                               |
+| [SECURITY.md](./SECURITY.md)                             | セキュリティポリシー・API キー管理方針                           |
 
 ## ライセンス
 
-- 本リポジトリのコード・自作スキル: [MIT License](./LICENSE)
-- Remotion（`@remotion/*`）: [Remotion License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)（個人・3名以下の組織は無料）
-- サードパーティ音声・外部スキルの詳細は [docs/reference.md](./docs/reference.md#6-ライセンス--サードパーティ規約) を参照してください。
+本リポジトリのコード・自作スキルは [MIT License](./LICENSE) です。Remotion などの外部ツールや生成音声を利用する際は、[ライセンスと利用上の注意](./docs/license.md) を確認してください。
