@@ -5,8 +5,11 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
+- 配布専用テンプレートと、バージョンタグを起点とする自動配布
 - ユニットテスト（`node --test`）と一括検証コマンド `pnpm check`
 - GitHub Issue / PR テンプレート、リリースノート自動生成設定（`.github/release.yml`）
 - バージョン更新・タグ作成を自動化する `pnpm release` スクリプト
@@ -22,7 +25,7 @@
 
 - 非商用制限のある ElevenLabs 生成サンプル音声および大容量サンプル MP4 の同梱を廃止
 
-## [1.0.0] - 2026-12-02
+### 初回配布に含まれる機能
 
 ### Added
 
@@ -32,5 +35,5 @@
 - Playwright + ffmpeg 操作デモ自動録画ランナー（`pnpm record:demo`）
 - サンプル動画 `StudioIntro` および各種ドキュメント・AI エージェント向けスキル
 
-[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/mitchi-0719/remotion-ai-studio/releases/tag/v1.0.0
+[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mitchi-0719/remotion-ai-studio/releases/tag/v0.1.0
