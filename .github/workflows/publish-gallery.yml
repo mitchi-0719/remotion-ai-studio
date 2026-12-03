@@ -1,4 +1,4 @@
-name: Publish component gallery
+name: Publish documentation
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: component-gallery-pages
+  group: documentation-pages
   cancel-in-progress: false
 
 jobs:
@@ -28,10 +28,10 @@ jobs:
           cache: pnpm
       - uses: actions/configure-pages@v5
       - run: pnpm install --frozen-lockfile
-      - run: pnpm gallery:build
+      - run: pnpm docs:build
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/gallery
+          path: build/docs
 
   deploy:
     runs-on: ubuntu-latest

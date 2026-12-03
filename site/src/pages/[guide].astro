@@ -1,0 +1,17 @@
+---
+import MarkdownPage from "../components/MarkdownPage.astro";
+import { pages } from "../lib/markdown.mjs";
+
+export function getStaticPaths() {
+  return pages
+    .slice(1)
+    .filter(({ file }) => file !== "shared-components/")
+    .map((page) => ({
+      params: { guide: page.file.replace(/\/$/, "") },
+      props: { page },
+    }));
+}
+const { page } = Astro.props;
+---
+
+<MarkdownPage page={page} />

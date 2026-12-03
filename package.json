@@ -43,7 +43,9 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "release": "node scripts/release.mjs",
     "upgrade": "remotion upgrade",
-    "gallery:build": "node scripts/gallery/build.mjs"
+    "gallery:build": "node scripts/gallery/build.mjs",
+    "docs:build": "node scripts/docs/build.mjs",
+    "docs:dev": "node scripts/docs/build.mjs --dev"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",
@@ -61,10 +63,15 @@
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.3",
     "@types/web": "^0.0.367",
+    "astro": "^7.4.14",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
+    "github-slugger": "^2.0.0",
+    "markdown-it": "^15.0.3",
     "playwright": "^1.65.2",
     "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "sirv-cli": "^3.0.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }

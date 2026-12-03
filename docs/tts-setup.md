@@ -143,7 +143,7 @@ pnpm tts:elevenlabs src/videos/<slug>/narration.json
 
 ### 5.4 API を使わず Web アプリ（ElevenCreative）で生成して手動配置する方法
 
-API キーを設定しない場合や、**Free プランのまま Web 上の日本語ネイティブ音声（ボイスライブラリ）を使いたい場合**は、Web アプリで音声を作ってリポジトリへ手動配置し、尺調整だけ AI に任せる運用もできます。
+API キーを設定しない場合や、**Free プランのまま Web 上の日本語ネイティブ音声（ボイスライブラリ）を使いたい場合**は、Web アプリで音声を作ってリポジトリへ手動配置できます。
 
 1. ブラウザで ElevenLabs の **ElevenCreative → テキスト読み上げ** を開き、日本語話者を選んで各シーンのセリフを生成・MP3 ダウンロードする。
 2. ダウンロードした MP3 を `narration.json` の `lines[].name` に合わせたファイル名で以下に配置する：
@@ -153,8 +153,16 @@ API キーを設定しない場合や、**Free プランのまま Web 上の日�
    ├── 02-studio.mp3
    └── ...
    ```
-3. AI エージェントへ以下のように依頼する：
-   > 「`public/<slug>/narration/elevenlabs/` に手動で音声を置いたので、`ffprobe` で各ファイルの秒数を測って、シーン尺と再生タイミングを調整して。」
+3. Remotion Studio で再生し、音声の長さに合わせてシーン尺や再生タイミングを調整します。
+
+<!-- site:internal -->
+
+AI エージェントに尺の調整を依頼する場合の例。
+
+> 「`public/<slug>/narration/elevenlabs/` に手動で音声を置いたので、`ffprobe` で各ファイルの秒数を測って、シーン尺と再生タイミングを調整して。」
+
+<!-- site:end -->
+
 4. その後は API 生成時と同じく `pnpm render <CompositionId> --tts elevenlabs` でそのまま比較書き出しできます。
 
 ---

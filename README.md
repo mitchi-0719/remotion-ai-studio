@@ -2,11 +2,15 @@
 
 AI コーディングエージェント（**Antigravity / Codex / Claude Code** 等）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
-共通部品を探すなら **[共通コンポーネントギャラリー](https://mitchi-0719.github.io/remotion-ai-studio/)** へ。画像・動画・試聴サンプルで見比べられます。
+**[公式ドキュメント](https://mitchi-0719.github.io/remotion-ai-studio/)** に、セットアップ、動画制作、音声合成の手順をまとめています。[共通コンポーネント](https://mitchi-0719.github.io/remotion-ai-studio/shared-components/) では、構造や Props と一緒に見本を確認できます。
+
+ドキュメントを手元で確認するには、依存関係をインストールして `pnpm docs:dev` を実行し、[ローカルプレビュー](http://127.0.0.1:4174/) を開きます。
 
 ![Remotion AI Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
 
 ## サンプル動画（`StudioIntro`・29.5秒・音声付き）
+
+サンプルのナレーション・効果音・BGMはすべてAIで生成しています。
 
 > ※ ElevenLabs 版の音声ファイル（`.mp3`）は利用規約（Free プラン非商用限定）への配慮からリポジトリには同梱していません。VOICEVOX / AivisSpeech 版の音声は同梱しているため、クローン直後から再生・書き出しが可能です。
 
@@ -54,7 +58,7 @@ pnpm install
 pnpm dev
 ```
 
-新しい動画を追加するときは雛形を生成し、表示されるスニペットを `src/Root.tsx` に追加します：
+新しい動画の雛形を生成すると、動画の `index.tsx` に Folder と Composition が作られます。表示された import と登録コンポーネントを `src/Root.tsx` に追加します。
 
 ```bash
 pnpm new:video my-product
@@ -72,7 +76,7 @@ AI エージェント向け外部公式スキル（`remotion-dev/skills` 等）�
 
 👉 詳しいインストール手順・API キー設定・聞き比べ方法は **[音声合成（TTS）セットアップガイド](./docs/tts-setup.md)** を参照してください。
 
-## ドキュメント
+## リポジトリ内の資料
 
 バグ報告・機能提案・本体への PR は開発元で受け付けます。PR は開発元を fork して `develop` に送ってください。[Issue](https://github.com/mitchi-0719/remotion-ai-studio/issues) · [コントリビューションガイド](https://github.com/mitchi-0719/remotion-ai-studio/blob/develop/.github/CONTRIBUTING.md) · [テンプレートの更新手順](./docs/github-template.md)
 
@@ -90,4 +94,4 @@ AI エージェント向け外部公式スキル（`remotion-dev/skills` 等）�
 
 - 本リポジトリのコード・自作スキル: [MIT License](./LICENSE)
 - Remotion（`@remotion/*`）: [Remotion License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)（個人・3名以下の組織は無料）
-- サードパーティ音声・外部スキルの詳細は [docs/reference.md](./docs/reference.md#6-ライセンス--サードパーティ規約) を参照してください。
+- サードパーティ音声・外部スキルの詳細は [docs/reference.md](./docs/reference.md#ライセンス--サードパーティ規約) を参照してください。

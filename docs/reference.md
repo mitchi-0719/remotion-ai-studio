@@ -4,7 +4,7 @@
 
 ---
 
-## 1. 動作環境・前提ツール
+## 動作環境・前提ツール
 
 - **Node.js**: v22 以上推奨
 - **pnpm**: v9 以上推奨
@@ -12,11 +12,13 @@
 - **Git LFS**: 完成動画（`out/**/*.mp4` 等）を管理する場合に使用（macOS: `brew install git-lfs`）
 - **Playwright Chromium**（操作デモ撮影を使う場合のみ）: `pnpm install` 後に `pnpm exec playwright install chromium` で導入
 
+<!-- site:internal -->
+
 > **Windows で Claude Code を使う場合**: `.claude/skills` のシンボリックリンクを有効にするため `git clone -c core.symlinks=true <repository-url>` を推奨します（macOS / Linux では通常の `git clone` でそのまま動作します）。
 
 ---
 
-## 2. 外部 AI スキルの導入（任意）
+## 外部 AI スキルの導入（任意）
 
 ライセンス管理のため、以下の外部公式スキルは本リポジトリには直接同梱していません。AI エージェントと組み合わせて使う場合は、以下のコマンドで各自導入できます：
 
@@ -29,30 +31,46 @@ pnpm skills:install
 
 ---
 
-## 3. コマンド一覧
+<!-- site:end -->
+
+## コマンド一覧
+
+| コマンド                                   | 用途                                                      |
+| ------------------------------------------ | --------------------------------------------------------- |
+| `pnpm dev`                                 | Remotion Studio（プレビュー・GUI 編集画面）を起動         |
+| `pnpm new:video <slug>`                    | 新規動画の雛形を作成（`slug` は英小文字とハイフンのみ）   |
+| `pnpm compositions`                        | 登録済み Composition ID 一覧を表示                        |
+| `pnpm render:draft <Id> [--tts <service>]` | 試作 MP4 を `out/<slug>/tmp/` へ書き出し                  |
+| `pnpm render <Id> [--tts <service>]`       | 本番 MP4 を `out/<slug>/` へ書き出し                      |
+| `pnpm still <Id> <out.png>`                | 静止画（サムネイル等）を書き出し                          |
+| `pnpm record:demo <scenario.mjs> --frames` | Playwright シナリオから操作デモ MP4 を撮影                |
+| `pnpm tts <narration.json>`                | 設定済みの TTS でまとめて生成し、結果を表示               |
+| `pnpm tts:voicevox <narration.json>`       | VOICEVOX / Nemo でナレーション一括生成                    |
+| `pnpm tts:aivis <narration.json>`          | AivisSpeech でナレーション一括生成                        |
+| `pnpm tts:elevenlabs <narration.json>`     | ElevenLabs でナレーション一括生成                         |
+| `pnpm elevenlabs:key:set`                  | ElevenLabs API キーをキーチェーンへ登録（macOS）          |
+| `pnpm elevenlabs <subcommand>`             | ElevenLabs 公式 CLI（効果音 SFX・Voice 検索・残高確認等） |
+
+---
+
+<!-- site:internal -->
+
+## 開発・公開コマンド
 
 | コマンド                                             | 用途                                                            |
 | ---------------------------------------------------- | --------------------------------------------------------------- |
-| `pnpm dev`                                           | Remotion Studio（プレビュー・GUI 編集画面）を起動               |
-| `pnpm new:video <slug>`                              | 新規動画の雛形を作成（`slug` は英小文字とハイフンのみ）         |
-| `pnpm compositions`                                  | 登録済み Composition ID 一覧を表示                              |
-| `pnpm render:draft <Id> [--tts <service>]`           | 試作 MP4 を `out/<slug>/tmp/` へ書き出し                        |
-| `pnpm render <Id> [--tts <service>]`                 | 本番 MP4 を `out/<slug>/` へ書き出し                            |
-| `pnpm still <Id> <out.png>`                          | 静止画（サムネイル等）を書き出し                                |
-| `pnpm record:demo <scenario.mjs> --frames`           | Playwright シナリオから操作デモ MP4 を撮影                      |
-| `pnpm tts:voicevox <narration.json>`                 | VOICEVOX / Nemo でナレーション一括生成                          |
-| `pnpm tts:aivis <narration.json>`                    | AivisSpeech でナレーション一括生成                              |
-| `pnpm tts:elevenlabs <narration.json>`               | ElevenLabs でナレーション一括生成                               |
-| `pnpm elevenlabs:key:set`                            | ElevenLabs API キーをキーチェーンへ登録（macOS）                |
-| `pnpm elevenlabs <subcommand>`                       | ElevenLabs 公式 CLI（効果音 SFX・Voice 検索・残高確認等）       |
+| `pnpm docs:dev`                                      | GitHub Pages と同じ公式ドキュメントをローカルで表示             |
+| `pnpm docs:build`                                    | 公式ドキュメントとギャラリーを `build/docs/` に生成             |
 | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | 型チェック・Lint・フォーマット確認                              |
 | `pnpm test`                                          | スクリプト群のユニットテスト実行                                |
 | `pnpm check`                                         | 上記チェック・テストを一括実行（ローカル・CI 共通）             |
 | `pnpm release <patch\|minor\|major>`                 | バージョン更新・`CHANGELOG.md` 反映・リリースコミット＆タグ作成 |
 
----
+<!-- site:end -->
 
-## 4. ディレクトリ構成
+<!-- site:internal -->
+
+## ディレクトリ構成
 
 ```text
 remotion-ai-studio/
@@ -71,14 +89,15 @@ remotion-ai-studio/
 │   ├── tts/                # VOICEVOX / AivisSpeech / ElevenLabs 共通ナレーション生成基盤
 │   └── elevenlabs/         # ElevenLabs 公式 CLI 連携（macOS キーチェーン対応）
 ├── public/                 # 静的アセット（staticFile() で参照）
-│   ├── common/             # 全動画共通のロゴ・BGM・SE など
+│   ├── common/             # 全動画共通のアセット（bgm/、sfx/ など）
 │   └── <video-slug>/       # 動画固有のアセット（narration/<service>/*.mp3, demo-*.mp4 等）
 ├── out/                    # 出力先（<video-slug>/ 単位で管理）
 │   └── <video-slug>/       # 完成動画の出力先（Git LFS 管理対象）
 │       └── tmp/            # 試作レンダリング用（Git 管理外）
 └── src/
     ├── index.ts            # エントリポイント
-    ├── Root.tsx            # 全動画の Composition を <Folder> で整理して登録
+    ├── Root.tsx            # 各動画とプレビューの登録コンポーネントを集約
+    ├── previews/           # SharedPreview の Folder、Composition、見本
     ├── shared/             # 複数動画で使い回す共通部品 (@shared/*)
     │   ├── components/     # Background, BadgePill, BgmTrack, BrowserFrame, DemoMediaSlot, FeatureGrid, LowerThird, NarrationCue, OutroCard, ProgressBar, SceneCaption, SfxCue, StepIndicator, Subtitle, TitleCard, ZoomCamera
     │   ├── hooks/          # useFadeInOut, useSpringPop
@@ -86,14 +105,19 @@ remotion-ai-studio/
     │   ├── theme/          # カラー・フォント・解像度プリセット (16:9 / 9:16 / 1:1)
     │   └── utils/          # sec() 秒→フレーム変換
     └── videos/             # 動画ごとのディレクトリ (@videos/*)
+        └── <video-slug>/   # index.tsx に Folder・Composition、scenes/ にシーン
 ```
 
 ---
 
-## 5. GitHub + Git LFS での動画管理について
+<!-- site:end -->
+
+動画別のコードは `src/videos/<slug>/`、素材は `public/<slug>/`、書き出しは `out/<slug>/` にあります。
+
+## GitHub + Git LFS での動画管理について
 
 このリポジトリは `git lfs install --local` および `.gitattributes` により、**`out/` 配下の大容量レンダリング動画（`.mp4`, `.mov`, `.webm`, `.mkv`, `.m4v`, `.avi`）のみ** を Git LFS 管理対象としています。  
-共通の BGM・SE やテンプレート用の軽量な音声・プレビュー GIF は通常の Git 管理としています。[配布用テンプレート](./github-template.md) は `out/` を除外するため、複製直後のサンプル再生に Git LFS は不要です。
+共通の BGM・SE やテンプレート用の軽量な音声・プレビュー GIF は通常の Git 管理としています。[配布用テンプレート](https://github.com/mitchi-0719/remotion-ai-studio-template) には `out/` が含まれないため、複製直後のサンプル再生に Git LFS は不要です。[テンプレートの更新手順](./github-template.md) も参照してください。
 
 ### 運用のポイント（GitHub LFS の容量制限対策）
 
@@ -103,7 +127,7 @@ remotion-ai-studio/
 
 ---
 
-## 6. ライセンス & サードパーティ規約
+## ライセンス & サードパーティ規約
 
 - **本リポジトリのコード・自作スキル**: [MIT License](../LICENSE)
 - **Remotion（`@remotion/*`）**: [Remotion License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) に従います（個人および 3 名以下の組織は商用利用を含め無料、4 名以上の営利企業は Remotion Company License が必要です）。
@@ -112,4 +136,4 @@ remotion-ai-studio/
   - `elevenlabs/skills` は MIT ライセンスで公開されています（同様に `pnpm skills:install` で取得可能です）。
 - **音声合成エンジン / サービス**:
   - VOICEVOX / VOICEVOX Nemo・AivisSpeech・ElevenLabs で生成した音声・効果音の商用利用・クレジット表記は、各エンジン・話者モデル・プランの利用規約に従ってください（ElevenLabs の Free プラン生成物は非商用限定です）。
-  - 同梱サンプル（`StudioIntro`）の BGM・SE は本リポジトリ内でプログラム生成したオリジナル音源（MIT）です。サンプルナレーション音声は **VOICEVOX Nemo（女声1）**・**AivisSpeech** で生成したものを同梱しています（ElevenLabs 音声は各自の API キー・プラン規約に従って生成してください）。
+  - 同梱サンプルの音源はすべてAIで生成しています。BGM・SE はAIが作成した合成プログラムによるオリジナル音源（MIT）です。サンプルナレーション音声は **VOICEVOX Nemo（女声1）**・**AivisSpeech** で生成したものを同梱しています（ElevenLabs 音声は各自の API キー・プラン規約に従って生成してください）。

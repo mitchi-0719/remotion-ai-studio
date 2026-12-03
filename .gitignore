@@ -30,3 +30,6 @@ Thumbs.db
 !.agents/skills/promo-video-craft/
 !.agents/skills/record-demo-video/
 skills-lock.json
+
+# Astro cache
+.astro/
