@@ -2,9 +2,13 @@
 
 AI コーディングエージェント（**Antigravity / Codex / Claude Code** 等）が動画の土台を作り、人間が **Remotion Studio** の GUI で微調整して仕上げる **Remotion 動画制作テンプレート** です。
 
-**[公式ドキュメント](https://mitchi-0719.github.io/remotion-ai-studio/)** に、セットアップ、動画制作、音声合成の手順をまとめています。[共通コンポーネント](https://mitchi-0719.github.io/remotion-ai-studio/shared-components/) では、構造や Props と一緒に見本を確認できます。バージョンごとの変更は [リリースノート](https://mitchi-0719.github.io/remotion-ai-studio/release-notes/) にまとめています。
+## まずは公式ドキュメントへ
 
-ドキュメントを手元で確認するには、依存関係をインストールして `pnpm docs:dev` を実行し、[ローカルプレビュー](http://127.0.0.1:4174/) を開きます。
+**[Remotion AI Studio の公式ドキュメントを開く（GitHub Pages）](https://mitchi-0719.github.io/remotion-ai-studio/)**
+
+初めて使う方は、リンク先の「はじめに」からどうぞ。セットアップ、最初の動画の作り方、音声合成の手順、共通コンポーネントの見本、リリースノートまで、同じサイトから確認できます。
+
+サイトを開けない場合は、[リポジトリ内の「はじめに」](./docs/index.md) からガイドを読めます。
 
 ![Remotion AI Studio Demo Preview](./docs/assets/studio-intro-preview.gif)
 
@@ -83,6 +87,8 @@ AI エージェント向け外部公式スキル（`remotion-dev/skills` 等）�
 👉 詳しいインストール手順・API キー設定・聞き比べ方法は **[音声合成（TTS）セットアップガイド](./docs/tts-setup.md)** を参照してください。
 
 ## リポジトリ内の資料
+
+ドキュメントを手元で確認するには、依存関係をインストールして `pnpm docs:dev` を実行し、[ローカルプレビュー](http://127.0.0.1:4174/) を開きます。
 
 バグ報告・機能提案・本体への PR は開発元で受け付けます。PR は開発元を fork して `develop` に送ってください。[Issue](https://github.com/mitchi-0719/remotion-ai-studio/issues) · [コントリビューションガイド](./CONTRIBUTING.md) · [テンプレートの更新手順](./docs/github-template.md)
 
