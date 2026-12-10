@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-10
+
 ### Security
 
 - 2026年12月の Node.js セキュリティリリースに対応し、対応バージョンを 22.24.0 以降の 22 系、24.24.0 以降の 24 系、または 26.15.0 以降へ更新しました（依存パッケージの `undici` も修正版へ更新）。
@@ -55,6 +57,7 @@
 - Playwright + ffmpeg 操作デモ自動録画ランナー（`pnpm record:demo`）
 - サンプル動画 `StudioIntro` および各種ドキュメント・AI エージェント向けスキル
 
-[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mitchi-0719/remotion-ai-studio/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/mitchi-0719/remotion-ai-studio/releases/tag/v0.1.0
