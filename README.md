@@ -59,7 +59,7 @@ GitHub で自分の動画制作リポジトリを作るには、配布用リポ�
 
 ### ローカルで試す
 
-**前提**: Node.js 22.23.4 以降の 22 系、または 24 以降 / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
+**前提**: Node.js 22.24.0 以降の 22 系、24.24.0 以降の 24 系、または 26.15.0 以降 / pnpm v9+ / ffmpeg（詳細は [docs/reference.md](./docs/reference.md)）
 
 ```bash
 git clone https://github.com/mitchi-0719/remotion-ai-studio.git
