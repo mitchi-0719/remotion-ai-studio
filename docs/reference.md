@@ -6,7 +6,7 @@
 
 ## 動作環境・前提ツール
 
-- **Node.js**: 22.23.4 以降の 22 系、または 24 以降。
+- **Node.js**: 22.24.0 以降の 22 系、24.24.0 以降の 24 系、または 26.15.0 以降。
 - **pnpm**: v9 以上。リポジトリの指定バージョンは `package.json` の `packageManager` を参照してください。
 - **ffmpeg / ffprobe**: 音声変換・実測秒数計測・デモ動画変換に使用（macOS: `brew install ffmpeg`）
 - **Git LFS**: 完成動画（`out/**/*.mp4` 等）を管理する場合に使用（macOS: `brew install git-lfs`）
